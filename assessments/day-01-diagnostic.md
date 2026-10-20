@@ -160,8 +160,23 @@ How your answers will be judged (used for my feedback, not for a score):
 
 ## Answer sheet
 
-Record answers here as you go. For the parts not yet issued, they are in
-[`assessments/day-01-diagnostic.md`](../assessments/day-01-diagnostic.md).
+Record answers here as you go. All three parts (A, B, C) have been issued; work through them in
+any order, in one sitting or several.
+
+**When you write an answer, write the reasoning, not just the result.** A correct answer with
+no working is a signal, not evidence — I cannot tell a lucky guess from understanding, and the
+whole point of the diagnostic is to tell them apart.
+
+**Suggested order.** Part A first (it is the foundation for B and C), then Part B, then Part C.
+If you get stuck, write *"I don't know"* and move on. A gap that is located is a gap that can be
+closed; a guess is neither.
+
+> **Note on the order of work.** The diagnostic is *not* the first thing to do if you have not
+> read the Introduction. Lesson 00's three sessions give you the vocabulary and the map that
+> make the diagnostic's questions answerable, and they deliberately *precede* it. Recommended
+> order: Lesson 00 Sessions A–C → this diagnostic → Lesson 01 revisited.
+>
+> See [`curriculum/day-01-orientation-and-diagnostic.md`](../curriculum/day-01-orientation-and-diagnostic.md).
 
 ### A1
 

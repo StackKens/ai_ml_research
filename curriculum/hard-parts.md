@@ -45,7 +45,7 @@ talk about. Cleaning a label set is neither.
 means precisely, (3) what the baseline is, (4) how leakage could occur. Do this *before* you
 have a model to be excited about.
 
-**Handled in:** Lesson 00 (§7), Stage 3 (data leakage, evaluation), Stage 7 (error analysis).
+**Handled in:** Lesson 00 §C1 (the pipeline), Stage 3 (data leakage, evaluation), Stage 7 (error analysis).
 
 ---
 
@@ -382,7 +382,7 @@ rhetorical. The useful stance for an engineer: define intelligence *operationall
 system at hand ("given this input distribution, produce outputs that maximise this measured
 objective"), and then say precisely what your system does and does not do.
 
-**Handled in:** Lesson 00 §3.
+**Handled in:** Lesson 00 §A3.
 
 ---
 

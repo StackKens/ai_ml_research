@@ -44,10 +44,10 @@ problem I solved that was not in the lesson.
 | Linear algebra | ? | Diagnostic pending | 2026-10-20 |
 | Probability | ? | Diagnostic pending | 2026-10-20 |
 | Programming (Python) | ? | Diagnostic pending | 2026-10-20 |
-| Reproducibility discipline | 1 | Conventions + Lesson 00 §8 | 2026-10-20 |
-| Evaluating a model (metrics, baseline, leakage) | 1 | Lesson 00 §6, §8.2 | 2026-10-20 |
-| Hypothesis and falsification | 1 | Day 01 + Lesson 00 §12 | 2026-10-20 |
-| Data leakage | 1 | Lesson 00 §6, `hard-parts.md` A3 | 2026-10-20 |
+| Reproducibility discipline | 1 | Conventions + Lesson 00 §C3 | 2026-10-20 |
+| Evaluating a model (metrics, baseline, leakage) | 1 | Lesson 00 §C1, §C3.2 | 2026-10-20 |
+| Hypothesis and falsification | 1 | Day 01 + Lesson 00 §C4 | 2026-10-20 |
+| Data leakage | 1 | Lesson 00 §C1, `hard-parts.md` A3 | 2026-10-20 |
 | Cost of compute / experiment budgeting | 1 | `hard-parts.md` A8 | 2026-10-20 |
 
 A `?` means **unknown, not assumed**. The diagnostic exists to replace those with evidence.
@@ -59,7 +59,7 @@ entries above are deliberately honest: reading a lesson moves a topic to level 1
 further.
 
 **The immediate next action** is to demonstrate Lesson 00's objectives unaided. That is the
-diagnostic's Part C, plus the recall questions in Lesson 00 §15.
+diagnostic's Part C, plus the Session A recall questions in Lesson 00.
 
 ---
 
@@ -193,7 +193,8 @@ incomplete in a specific, nameable way.
 
 **Next**
 - Read `hard-parts.md` in full.
-- Attempt Lesson 00 §15 (active recall) and §16 (exercises) **with the note closed**. This is
+- Attempt Lesson 00 **Session A** (read §A1–§A5, then the Session A recall questions and
+  exercises) **with the note closed**. This is
   the first real evidence in the repository, and it is the first chance to check whether the
   structure works.
 - Return the diagnostic (Parts A, B, C) so Stage 1 can be personalised.

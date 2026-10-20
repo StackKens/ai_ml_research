@@ -87,7 +87,14 @@ ml-research/
 │   └── mathematical-reasoning/
 │       └── lesson-01-the-nature-of-mathematical-reasoning.md
 ├── exercises/                 # created as exercises are issued
-├── programming/               # created in Stage 2
+├── programming/               # Stage 2 — the code, and the environment
+│   ├── README.md              # setup, the workflow, and the first task
+│   ├── check_env.py           # verify the environment; prints the report that
+│   │                          #   must accompany every result you report
+│   ├── requirements.txt       # pinned versions (the portable environment record)
+│   ├── src/stage-02/          # your code, one folder per stage
+│   ├── exercises/             # scratch space
+│   └── data/                  # datasets — gitignored
 ├── machine-learning/          # created in Stage 3
 ├── deep-learning/             # created in Stage 4
 ├── pytorch/                   # created in Stage 5
@@ -126,12 +133,12 @@ ml-research/
   [`curriculum/learning-system.md`](curriculum/learning-system.md) and the Session 1b log in
   [`curriculum/progress.md`](curriculum/progress.md).
 
-**Next:** read [`curriculum/hard-parts.md`](curriculum/hard-parts.md), then attempt Lesson 00 §15
-and §16 with the note closed, then return the diagnostic. After that, real programming (Stage 2)
-with the three-document bag-of-words matrix as the first program: write a tokeniser and a word
-counter yourself, then check the code against the matrix you built by hand.
+**Next:** read [`curriculum/hard-parts.md`](curriculum/hard-parts.md), then attempt Lesson 00
+Session A with the note closed. In parallel, the **programming environment is ready** — run
+`programming/check_env.py` to verify it, and see
+[`programming/src/stage-02/README.md`](programming/src/stage-02/README.md) for the first task.
 
-**Pacing:** 3–5 hours per week, one concept per session. See the pacing table in
-[`curriculum/roadmap.md`](curriculum/roadmap.md).
+**Pacing:** 3–5 hours per week, one concept per session. Lesson 00 runs as **three sessions**
+(A, B, C). See the pacing table in [`curriculum/roadmap.md`](curriculum/roadmap.md).
 
 Last updated: 20 October 2026
