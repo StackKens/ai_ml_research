@@ -10,6 +10,49 @@ Stage 0 → Stage 1 transition, when the actual starting point is known.
 
 ---
 
+## How this document relates to the rest
+
+| Document | What it holds |
+|---|---|
+| **This file** | *What* to learn, in what order, and the exit criteria for each stage |
+| [`learning-system.md`](learning-system.md) | *How* learning happens here: the session loop, the spine, the evidence chain, spaced review |
+| [`seniorprompt.md`](seniorprompt.md) | How I operate as your teacher: the four tests of depth, the note rules, the session protocol |
+| [`hard-parts.md`](hard-parts.md) | The register of traps — what people get stuck on, and what they ignore |
+| [`prerequisites.md`](prerequisites.md) | What unlocks what |
+| [`progress.md`](progress.md) | Mastery table, session log, error log, review schedule |
+
+**Read `hard-parts.md` before Lesson 01.** It is short and it will save you weeks.
+
+---
+
+## The running example
+
+One problem is carried through **all eight stages**, so that each stage is a new *depth* on a
+single object rather than a new and unrelated subject.
+
+> **Predict the sale price of a house in Kampala, Uganda, from publicly listed features.**
+
+| Stage | The thread |
+|---|---|
+| 0 | What a prediction is; why this is a *learning* problem and not a programming problem |
+| 1A | Four prices: `1, 1, 1, 10`. Mean, median, MSE, MAE — by hand |
+| 1B | Price as a function of a parameter. Find the minimum with calculus. Gradient descent, by hand |
+| 1C | Add area and rooms. Each house is a row vector. Fit a line by least squares |
+| 1D | Prices are random. Expected value vs empirical mean. How confident are we? |
+| 1E | Bucket prices into ranges. Entropy of a price bucket |
+| 2 | Write `mean`/`median`/`mse` yourself; check the by-hand numbers match the code |
+| 3 | Real dataset. Split. Baseline. Linear regression. Overfitting. Leakage, on purpose |
+| 4 | A small MLP. Watch the loss curve. Debug a divergence from first principles |
+| 5 | The same model in PyTorch. Checkpoints, a real experiment log, a test that catches a bug |
+| 6 | Listing descriptions as text. Embeddings. A small language model |
+| 7 | A real hypothesis: *"Does a transformer on listing descriptions beat a TF-IDF baseline
+| here?"* Ablate it honestly, including the parts that fail |
+
+**Rule:** every lesson locates itself in this thread. A lesson that cannot be connected to it is
+missing something.
+
+---
+
 ## Design principles behind the ordering
 
 1. **Mathematics before libraries.** A framework hides the mathematics. If the mathematics is not
@@ -17,13 +60,18 @@ Stage 0 → Stage 1 transition, when the actual starting point is known.
    criticised.
 2. **Computation alongside mathematics, not after it.** Learning to reason and learning to compute
    reinforce each other. From Day 1, code appears as a *demonstration of a mathematical idea*, not
-   as an end in itself.
+   as an end in itself. **Stage 2 runs in parallel with Stage 1.**
 3. **Each stage has exit criteria.** A stage is complete when the criteria are met, not when a
    calendar says so.
 4. **Depth over breadth.** A small number of deeply understood concepts beats broad shallow
    coverage. The scope below can shrink; it should rarely expand.
 5. **No expensive prerequisites.** No stage requires a GPU, paid software, or a fast machine.
    Conceptual work and small-scale computation are enough for Stages 0–3.
+6. **The map before the detail.** You get the *shape* of a subject before its technique. Lesson
+   00 is the map of the whole field; Lesson 01 is the map of mathematical reasoning. Technique
+   comes after you know what the thing is for.
+7. **No forward references without a flag.** A note may use a concept from a later stage, but it
+   must link to where that concept is taught, and must say so where it is used.
 
 ---
 
@@ -79,13 +127,23 @@ mathematical to *start*, only to go deep.
 mathematical reasoning, programming, and empirical evidence combine; locate the true starting
 point.
 
+**Lessons:**
+- [Lesson 00 — The Landscape: What AI, ML, and Research Engineering Actually Are](../foundations/orientation/lesson-00-the-landscape-what-ai-and-ml-actually-are.md)
+- [Lesson 01 — The Nature of Mathematical Reasoning](../foundations/mathematical-reasoning/lesson-01-the-nature-of-mathematical-reasoning.md)
+- [Day 01 Diagnostic](../assessments/day-01-diagnostic.md)
+
 **Exit criteria:**
 - Can explain, in own words, the difference between AI, ML, and deep learning.
 - Can explain the difference between AI application development, ML engineering, and AI research.
 - Can describe the scientific method as it applies to building and evaluating a model.
+- Can state what "learning from data" means in terms of a program, with no jargon.
+- Can name the eight-step chain from "relationship in the world" to "model", and say which
+  steps are human choices.
+- Can list the eleven steps of an ML project pipeline, and name the three most-skipped.
 - Diagnostic completed and a personalised starting point recorded.
 
-**Status:** in progress. See [`day-01-orientation-and-diagnostic.md`](day-01-orientation-and-diagnostic.md).
+**Status:** in progress. Lesson 00 written. Diagnostic still outstanding. See
+[`day-01-orientation-and-diagnostic.md`](day-01-orientation-and-diagnostic.md).
 
 ---
 

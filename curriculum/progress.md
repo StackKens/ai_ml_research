@@ -33,14 +33,33 @@ problem I solved that was not in the lesson.
 | Functions | 2 | Lesson 01; diagnostic pending | 2026-10-20 |
 | Empirical mean vs expected value | 2 | Lesson 01; diagnostic pending | 2026-10-20 |
 | Loss functions and what they encode | 1 | Lesson 01 | 2026-10-20 |
+| AI / ML / deep learning distinction | 2 | Lesson 00 read; not yet demonstrated unprompted | 2026-10-20 |
+| What "learning from data" means operationally | 2 | Lesson 00 read; not yet demonstrated unprompted | 2026-10-20 |
+| The 8-step chain (world → model) | 2 | Lesson 00 read; not yet demonstrated unprompted | 2026-10-20 |
+| The 11-step project pipeline | 1 | Lesson 00 read | 2026-10-20 |
+| What "intelligence" means operationally | 1 | Lesson 00 read | 2026-10-20 |
+| Roles: app dev / ML eng / research | 2 | Day 01 session; standards of proof stated, not yet demonstrated | 2026-10-20 |
+| Scientific method applied to ML | 2 | Day 01 session; not yet demonstrated | 2026-10-20 |
 | Algebra / arithmetic fluency | ? | Diagnostic pending | 2026-10-20 |
 | Linear algebra | ? | Diagnostic pending | 2026-10-20 |
 | Probability | ? | Diagnostic pending | 2026-10-20 |
 | Programming (Python) | ? | Diagnostic pending | 2026-10-20 |
-| AI/ML concepts | ? | Diagnostic pending | 2026-10-20 |
-| Scientific method / critical evaluation | ? | Diagnostic pending | 2026-10-20 |
+| Reproducibility discipline | 1 | Conventions + Lesson 00 §8 | 2026-10-20 |
+| Evaluating a model (metrics, baseline, leakage) | 1 | Lesson 00 §6, §8.2 | 2026-10-20 |
+| Hypothesis and falsification | 1 | Day 01 + Lesson 00 §12 | 2026-10-20 |
+| Data leakage | 1 | Lesson 00 §6, `hard-parts.md` A3 | 2026-10-20 |
+| Cost of compute / experiment budgeting | 1 | `hard-parts.md` A8 | 2026-10-20 |
 
 A `?` means **unknown, not assumed**. The diagnostic exists to replace those with evidence.
+
+**Note on levels 1 and 2 here:** these are *exposure* levels. Under the rules in
+[`learning-system.md`](learning-system.md), a topic only reaches level 3 when it has been
+explained **unaided, in your own words, without notes**. The "not yet demonstrated unprompted"
+entries above are deliberately honest: reading a lesson moves a topic to level 1–2, and no
+further.
+
+**The immediate next action** is to demonstrate Lesson 00's objectives unaided. That is the
+diagnostic's Part C, plus the recall questions in Lesson 00 §15.
 
 ---
 
@@ -97,11 +116,104 @@ true starting point via a diagnostic.
 
 ---
 
+### Session 1b — 20 October 2026 — Curriculum restructure and gap analysis
+
+**Objective:** review the existing notes for depth, identify what was missing, and rebuild the
+learning mechanism before continuing.
+
+**Trigger:** a deliberate review of the notes for *depth* — whether they explain **why**, **how**,
+and **what came before**. The review found the notes conceptually strong but structurally
+incomplete in a specific, nameable way.
+
+**The diagnosis (see [`learning-system.md`](learning-system.md) for the full version)**
+
+| Finding | Evidence | Fix |
+|---|---|---|
+| **No "before".** Notes use concepts that have not been taught yet. | Lesson 01 declares "Prerequisites: None" but uses $f_\theta$, distributions, gradient descent, $L$-smoothness, and Huber loss — functions are 1A/1B, calculus is 1B, probability is 1D. | Mandatory "What was there before" section; the concept ledger in `learning-system.md` §7 |
+| **Meta before object.** Lesson 01 opens with the taxonomy of statement types — the most abstract possible entry point for someone with an IT background. | Lesson 01 §1 | Lesson 00 opens with a concrete object instead: a program that computes the answer vs a program that learns it |
+| **No spine.** Each stage was a separate subject. | The roadmap drew a dependency graph, but dependency ≠ continuity | The Kampala house-price running example, carried through all eight stages |
+| **Depth was conceptual, not procedural.** 592 lines read as substantial, but after Lesson 01 you could *understand* a great deal and *do* almost nothing new. | Lesson 01 has one fully worked numerical example (§6) | The four tests of depth in `seniorprompt.md` §2; every lesson now needs worked examples, a derivation, and a boundary |
+| **Stage 0 was incomplete.** "What is intelligence", the full project pipeline, the daily work of a researcher, and the "what learning from data means operationally" were all absent from every note. | No note contains them | Lesson 00, written in full |
+| **No advance warning of traps.** The hard parts were only discoverable by hitting them. | The traps are real and standard | `hard-parts.md` — 18 traps, in advance, with diagnosis and fix |
+
+**What was produced**
+- [`curriculum/seniorprompt.md`](seniorprompt.md) — the operational brief: the four tests of
+  depth, the writing rules, the session protocol, the evidence standard. *(This file did not
+  previously exist; only `master-prompt.md` did.)*
+- [`curriculum/hard-parts.md`](hard-parts.md) — the register of traps, in five parts:
+  ignored-until-expensive, conceptually hard, math traps, engineering traps, and traps in
+  learning itself.
+- [`curriculum/learning-system.md`](learning-system.md) — the mechanism: the four states of
+  knowing, the session loop, the running example, the mandatory note structure, the evidence
+  chain, the error log, spaced review, the concept ledger, and the gate.
+- [`foundations/orientation/lesson-00-the-landscape-what-ai-and-ml-actually-are.md`](../foundations/orientation/lesson-00-the-landscape-what-ai-and-ml-actually-are.md)
+  — the completed Introduction: operational definition of intelligence, AI/ML/DL with worked
+  examples, "learning from data" as a program, the eight-step chain, the eleven-step project
+  pipeline, the three roles, the researcher's week, the metric trap, common misconceptions, and
+  a preview of the traps ahead.
+- Updated `roadmap.md` (running example, design principle 6 and 7, expanded Stage 0 exit
+  criteria), `progress.md` (mastery table, this log, error log, review schedule), and
+  `README.md` (directory map, navigation table).
+
+**What was demonstrated**
+- *(Still pending. The diagnostic has not been returned, and the Lesson 00 recall questions have
+  not been attempted unaided.)*
+
+**Errors and corrections**
+- **Structural error, corrected:** Lesson 01 used concepts scheduled for Stages 1B and 1D without
+  flagging it. Not rewritten — it is a good note — but now covered by the "What was there before"
+  convention and the concept ledger, and Lesson 00 is placed *before* it to supply the missing
+  map. The dependency remains a deliberate one: it is flagged in the ledger rather than hidden.
+- **Cosmetic:** the `README.md` directory map still showed the old `ai_ml_research/` tree and
+  omitted the new Stage 0 files. Corrected in this session.
+
+**Open uncertainties**
+- Diagnostic still outstanding. It now gates *depth* decisions in Stage 1, but it does **not**
+  block Stage 2 (programming), which runs in parallel by design.
+- Weekly time budget still unknown. It affects pacing, not content.
+- The running example (Kampala house prices) is a proposal. It is easy to replace before it
+  hardens, and it was chosen partly because Lesson 01 already uses it.
+
+**Next**
+- Read `hard-parts.md` in full.
+- Attempt Lesson 00 §15 (active recall) and §16 (exercises) **with the note closed**. This is
+  the first real evidence in the repository, and it is the first chance to check whether the
+  structure works.
+- Return the diagnostic (Parts A, B, C) so Stage 1 can be personalised.
+- Then: **Lesson 01 re-visited** with Lesson 00 in place, followed by **Stage 2 — real
+  programming**, with the four-house numbers from Lesson 00 as the first program.
+
+---
+
+## Error log
+
+Every wrong answer, with the diagnosis. This is the most valuable table in the repository over
+time, because it is the only record of *your* actual failure modes. Most learners never write
+this down, and therefore repeat the same mistakes for years.
+
+| Date | What I got wrong | Where the reasoning broke | Why it seemed reasonable | Corrected version | Rule to remember it by |
+|---|---|---|---|---|---|
+| | | | | | |
+
+*(To be filled from the diagnostic and from every session.)*
+
+---
+
 ## Revision schedule
 
 Spaced revision is scheduled here, not in the moment. When a topic is first mastered, log it below
 with a review date at roughly 1 week, 1 month, and 3 months.
 
-| Topic | Mastered on | Revise | Revise | Revise |
+**Review is not re-reading.** Re-reading feels productive and is worth almost nothing. Each review
+requires production: a recall question, a *new* problem, or a use in the running example.
+
+| Topic | Mastered on | Revise (+1w) | Revise (+1m) | Revise (+3m) |
 |---|---|---|---|---|
-| | | | | |
+| Expected value vs empirical mean | | | | |
+| Approx / estimation / optimisation error | | | | |
+| The 8-step chain (world → model) | | | | |
+| "Learning from data" as a program | | | | |
+| The 11-step project pipeline | | | | |
+| AI / ML / DL distinction | | | | |
+| The three roles and their standards of proof | | | | |
+| Hypothesis, experiment, and one-change-at-a-time | | | | |
