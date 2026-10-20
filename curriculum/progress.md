@@ -68,7 +68,8 @@ true starting point via a diagnostic.
 
 **What was covered**
 - Repository initialised, remote `git@github.com:StackKens/ai_ml_research` configured, structure and
-  conventions established.
+  conventions established. SSH key generated and registered; first push to `origin/main`
+  confirmed (local and remote both at `1bec67c`).
 - Orientation: what AI/ML/research engineering are, and the distinction between application
   development, ML engineering, and research.
 - How mastery is measured: a six-level ladder with required evidence, plus per-stage exit criteria.

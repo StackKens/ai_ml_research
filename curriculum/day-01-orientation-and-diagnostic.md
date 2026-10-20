@@ -151,9 +151,9 @@ required; the reasoning is what is being assessed.
 
 ## 8. Open questions and things left undone
 
-- **Push access.** The remote is configured and the commit history is local, but the SSH key must
-  be registered with the GitHub account before the first push can succeed. Tracked as a setup step,
-  not a lesson.
+- ~~**Push access.**~~ **Resolved.** An ed25519 SSH key was generated and registered with the
+  GitHub account. `git push -u origin main` succeeded; local `HEAD` and `origin/main` both resolve
+  to `1bec67c`. The repository is now a genuine remote-backed archive, not a local folder.
 - **Long-term time budget.** How much time per week you can sustain affects the *pacing* of the
   roadmap, not its content. Worth revisiting after the first few sessions.
 
