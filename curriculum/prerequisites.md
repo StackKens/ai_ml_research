@@ -82,6 +82,54 @@ entropy & information
                     └── likelihood & Bayesian inference
 ```
 
+### Chain F — The running example (text topic classification)
+```text
+counting & the mean
+  └── tokenisation & vocabulary
+        └── bag-of-words matrix (documents × vocabulary)
+              ├── sparsity & sparse matrices
+              ├── matrix multiplication (score = weight · count)
+              │     └── logistic regression
+              │           └── softmax → class probabilities
+              │                 └── cross-entropy loss
+              │                       └── gradient descent
+              └── tf-idf weighting
+                    └── n-grams (order information)
+
+embeddings
+  └── attention
+        └── transformer
+```
+
+**How this chain differs from the others.** Chain F is the *only* chain that is also a
+**timeline of the running example** — it is the concrete path the course takes through Chains A,
+B, and E. When a lesson lands, it lands on a node in this chain.
+
+---
+
+## Known forward references in existing notes
+
+A note may use a concept before it is taught, provided it says so. This table records where
+that happens today, so the gaps are visible rather than hidden.
+
+| Note | Concept used | Taught in | Status |
+|---|---|---|---|
+| Lesson 01 §2.4 | Function with parameters, $f_\theta$ | Stage 1B (Lesson 02/03) | **Flagged inline** |
+| Lesson 01 §4 | Gradient descent, learning rate $\eta$ | Stage 1B / Stage 3 | **Flagged inline** |
+| Lesson 01 §3.5, §6 | Huber loss | Stage 3 (loss functions) | **Flagged inline** |
+| Lesson 01 §4 | $L$-smoothness | Stage 1B (calculus) | **Flagged inline** |
+| Lesson 01 §2.3 | Law of large numbers, formal | Stage 1D | **Flagged inline** |
+
+**Why this is allowed.** Lesson 01 is the *idea* of mathematical reasoning, and the ideas are
+easier to grasp when you can see what they are for. The alternative — stripping every forward
+reference until the note has no content — would make it unreadable. The rule is not "never
+refer forward"; the rule is **"refer forward loudly."**
+
+**The rule, in full:** a note that uses an untaught concept must, at the point of use, say
+roughly *"you have not met this yet — it comes in Stage 1B, and it is flagged there."* A reader
+who hits the note six months later should be able to tell instantly whether they are missing
+something or just forgetting something.
+
 ---
 
 ## Hard prerequisites table
@@ -102,6 +150,12 @@ entropy & information
 | Adam optimiser | gradients, second moments, expectation | It normalises by a running average of squared gradients |
 | Transformers | attention, matrix algebra, normalisation | The architecture is a composition of these |
 | Any experiment | reproducibility, Git | An experiment you cannot rerun is not evidence |
+| **Bag-of-words model** | counting, matrices, matrix multiplication | The score is literally a matrix product; the sparsity is what makes it a sparse matrix |
+| **Logistic regression** | matrices, exponentials, logarithms | The log-odds are a linear function; the sigmoid is the logistic function |
+| **Softmax / cross-entropy** | probability, expectation, logarithms | Softmax is a normalised exponential; cross-entropy is minus a log-likelihood |
+| **TF-IDF** | logarithms, counting, document frequency | It is a formula for weighting, not a learning algorithm |
+| **Attention** | matrix multiplication, softmax, gradients | Attention is a scaled dot-product followed by a softmax |
+| **Any experiment** | reproducibility, Git | An experiment you cannot rerun is not evidence |
 
 ---
 

@@ -141,6 +141,94 @@ falsify it should be specified *before* the experiment is run.
 
 ---
 
+## Text, classification, and the deep-learning stack
+
+These terms belong to the running example (a text topic classifier) and to Stage 3 and Stage 6.
+
+**Label** — the answer you are trying to predict for each example. In a supervised task every
+training example comes with one. *Also called:* the target, the response, $y$.
+
+**Classification** — predicting a *discrete* label (a category) from an example. The opposite of
+**regression**, which predicts a continuous number.
+
+**Classifier** — a model that performs classification. A function that maps an input to a
+label, or to a distribution over labels.
+
+**Token** — an atomic unit of text. Usually a word, but also possibly a subword piece or a
+character. **Tokenisation** is the act of splitting raw text into tokens, and it is a *design
+decision*, not a fact: "don't" is one token or two depending on the scheme.
+
+**Corpus** — a collection of documents, used as the dataset.
+
+**Vocabulary** — the set of distinct tokens appearing in a corpus. The number of distinct
+tokens is the vocabulary size, and it is the number of columns in a bag-of-words matrix.
+
+**Bag-of-words (BoW)** — a representation of a document as a vector of token counts, with word
+order discarded. "The striker scored" and "Scored the striker" become the same vector.
+
+**Unigram / n-gram / bigram** — a unigram is a single token; an n-gram is a run of $n$ adjacent
+tokens; a bigram is a 2-gram. N-grams recover *some* word order, at the cost of a much larger
+vocabulary.
+
+**Stop word** — a very common token ("the", "is", "and") that carries little signal and is
+often removed. *Caution:* the choice of stop-word list is a modelling decision, and a list that
+is harmless for one task can destroy another.
+
+**Document frequency (df)** — the number of documents in a corpus that contain a given token. A
+token in every document has high df and low information.
+
+**TF-IDF** — a weighting scheme: term frequency in the document, multiplied by inverse document
+frequency, $\text{tf-idf}(t,d) = \text{tf}(t,d)\times\text{idf}(t)$ where
+$\text{idf}(t) = \log\frac{n}{1+\text{df}(t)} + 1$. The effect: a word appearing often in *one*
+document is informative; a word appearing in *every* document is not.
+
+**Sparsity** — the property that most entries of a matrix are zero. A text matrix is roughly
+99% zeros. Sparse matrices are stored specially (e.g. SciPy's CSR format) and have their own
+multiplication algorithms, because storing the zeros would waste both memory and time.
+
+**Confusion matrix** — a table of predicted labels against true labels. It shows which errors a
+model makes, not just how many. A model can have high accuracy and a pathological confusion
+matrix.
+
+**Precision** — of the cases the model flagged positive, the fraction that were truly positive.
+$\text{precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}$. High precision means "when I say
+yes, I am usually right."
+
+**Recall** — of the cases that were truly positive, the fraction the model found.
+$\text{recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}$. High recall means "I rarely miss
+one."
+
+**F1 score** — the harmonic mean of precision and recall, $F1 = 2\frac{P\cdot R}{P+R}$. It is
+used when you want a single number that punishes both a high-precision/low-recall model and
+vice versa. *Note:* it ignores true negatives, so it is not the right metric when false
+positives are very cheap.
+
+**Logistic regression** — a classifier that computes a weighted sum of the features and
+squashes it through the logistic function into a probability. Despite the name, it is a
+*classification* method. The "regression" is in the model of the log-odds.
+
+**Softmax** — the function that turns a vector of raw scores into a probability distribution
+over classes: $\text{softmax}(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$. It generalises the logistic
+function from two classes to many.
+
+**Cross-entropy** — the standard loss for classification. For a single example with true label
+$y$ and predicted probability $p_y$, it is $-\log p_y$: the negative log-likelihood of the
+correct answer. The log makes the loss grow without bound as the model becomes confidently
+wrong, which is what you want.
+
+**Embedding** — a learned dense vector representing an item (a word, a document, an image).
+Unlike a bag-of-words vector, it is dense, low-dimensional, and *learned*, so similar items
+end up near each other.
+
+**Attention** — a mechanism for weighting different parts of the input differently depending
+on the query. It replaces recurrence by letting every position look at every other position
+directly.
+
+**Transformer** — an architecture built around attention, layer normalisation, and feed-forward
+layers, with no recurrence. Introduced in *Attention Is All You Need* (Vaswani et al., 2017).
+
+---
+
 ## Computing
 
 **Algorithm** — a finite, unambiguous sequence of steps that transforms input into output.
