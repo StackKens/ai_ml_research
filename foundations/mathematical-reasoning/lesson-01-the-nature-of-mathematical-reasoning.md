@@ -349,6 +349,9 @@ Choosing squared error versus absolute error is choosing:
 
 - **How much a single bad example matters.** (Huber loss is a compromise: quadratic for small
   errors, linear for large ones.)
+  > ⚠ **Forward reference.** You have not met *Huber loss* yet. It is Stage 3, and the point of
+  > mentioning it here is only that *more than two loss functions exist*. Nothing in this lesson
+  > depends on understanding it.
 - **What the model should be robust to.** Robustness to outliers or to nothing.
 - **What the model *is*.** A model trained with squared error is estimating a conditional mean; one
   trained with absolute error is estimating a conditional median. These are genuinely different
@@ -377,6 +380,14 @@ architecture, it is a better-specified objective.
 
 **Example.** Suppose you believe the loss diverges when the learning rate exceeds $2/L$ for an
 $L$-smooth objective.
+
+> ⚠ **Forward reference — two untaught concepts in this example.** *Gradient descent* (the
+> procedure that walks downhill on the objective) arrives in **Stage 1B/1C**; the *learning rate*
+> $\eta$ is the size of each step. *$L$-smoothness* (a technical property of an objective
+> function, meaning its curvature is bounded) arrives in **Stage 1B**. Neither is needed to follow
+> the argument below — the argument is about *who is responsible for what*. But if you have not met
+> them, the example will feel like it is hiding something, and that is exactly the problem this
+> marker is here to solve.
 
 - **Mathematics** can prove that gradient descent with step size $\eta < 2/L$ monotonically decreases
   the objective. It cannot tell you whether *your* loss is $L$-smooth. It cannot tell you whether
@@ -456,6 +467,8 @@ test set gives 0.34.
    validation**, or to use a **Huber loss** which is quadratic for small residuals and linear for
    large ones. Switching loss functions because the data is dirty treats the symptom, and quietly
    changes what the model is estimating.
+   > ⚠ **Forward reference.** *Huber loss* is Stage 3. The name does not matter here; the
+   > argument is that **fixing the data is better than moving the goalposts**.
 4. The **identically-distributed / fixed-distribution** assumption has failed: the deployment data
    comes from a different distribution than the training data. This is **distribution shift**. Note
    the model is not "broken" — it is an accurate estimator of a relationship in Kampala, applied
@@ -529,6 +542,11 @@ They will be asked again later in different forms, and also asked in unfamiliar 
 8. A theorem says "if the objective is $L$-smooth and $\eta < 2/L$, gradient descent decreases the
    objective." Your loss goes up. Name three different possible explanations, one of which is a
    bug in your code.
+   > ⚠ **Forward reference.** This question uses *gradient descent*, *learning rate* $\eta$, and
+   > *$L$-smoothness* — all Stage 1B. You are not expected to answer it correctly yet. Read it
+   > now so you recognise it when you meet the real thing. The three explanations you should be
+   > reaching for are: (a) a bug, (b) the assumptions are violated — the loss is not actually
+   > $L$-smooth, (c) the theorem's conditions do not hold on your problem.
 9. What is the difference between "the model learned the relationship" and "the model fits the
    training distribution well"? Why does the distinction matter in deployment?
 
