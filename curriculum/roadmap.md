@@ -281,6 +281,12 @@ produce a reproducible experiment with a versioned environment and a commit hist
 
 ## Stage 3 — Machine learning foundations
 
+**Dataset for the running example:** 20 Newsgroups, 4 categories. Read the
+[dataset card](../machine-learning/datasets/newsgroups-4cat.md) before starting — it states the
+**baseline accuracy (28.0%)** you must beat, and it lists the messiness (headers, quotes,
+duplicates, encodings) that the pipeline has to handle. First download takes ~13 minutes; it is
+cached afterwards.
+
 What "learning from data" means; data representations and feature spaces; datasets, labels,
 targets; supervised / unsupervised / reinforcement learning; train / validation / test splits;
 generalisation; underfitting and overfitting; bias–variance; loss and objective functions; empirical

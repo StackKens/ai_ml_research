@@ -95,7 +95,10 @@ ml-research/
 │   ├── src/stage-02/          # your code, one folder per stage
 │   ├── exercises/             # scratch space
 │   └── data/                  # datasets — gitignored
-├── machine-learning/          # created in Stage 3
+├── machine-learning/          # Stage 3
+│   └── datasets/
+│       ├── newsgroups-4cat.md     # the dataset card — read this before Stage 3
+│       └── load_newsgroups.py     # fetch it, and print the baseline to beat
 ├── deep-learning/             # created in Stage 4
 ├── pytorch/                   # created in Stage 5
 ├── modern-ai/                 # created in Stage 6

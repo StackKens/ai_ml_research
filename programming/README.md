@@ -186,7 +186,26 @@ np.random.seed(SEED)
 
 ---
 
-## 7. Related
+## 7. The Stage 3 dataset is already on disk
+
+The Stage 3 corpus (20 Newsgroups, 4 categories) was downloaded and cached on 20 October 2026.
+**You do not need to download it again.** The cache lives at `~/scikit_learn_data/20news_home/`,
+outside the repository, which is correct — datasets do not go in git.
+
+To see what is in it and what baseline you must beat:
+
+```bash
+./.venv/Scripts/python.exe ../machine-learning/datasets/load_newsgroups.py
+```
+
+**For reference, the first download took 13 minutes 16 seconds** on this connection. If you ever
+need to re-fetch it, start it and walk away — a killed download restarts from zero. The full
+dataset card is at
+[`../machine-learning/datasets/newsgroups-4cat.md`](../machine-learning/datasets/newsgroups-4cat.md).
+
+---
+
+## 8. Related
 
 | Document | What it holds |
 |---|---|
