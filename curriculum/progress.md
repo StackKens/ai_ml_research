@@ -170,9 +170,26 @@ incomplete in a specific, nameable way.
 **Open uncertainties**
 - Diagnostic still outstanding. It now gates *depth* decisions in Stage 1, but it does **not**
   block Stage 2 (programming), which runs in parallel by design.
-- Weekly time budget still unknown. It affects pacing, not content.
-- The running example (Kampala house prices) is a proposal. It is easy to replace before it
-  hardens, and it was chosen partly because Lesson 01 already uses it.
+- Weekly time budget: **now known — 3–5 hours per week.** See the pacing table in
+  [`roadmap.md`](roadmap.md). One concept per session; the session is never cut at the
+  "Produce" step; Stage 1 and Stage 2 alternate week by week rather than running as two
+  parallel tracks.
+
+**Decision — the running example was changed**
+- The original spine was **Kampala house prices** (regression, borrowed from Lesson 01's own
+  example). It was replaced with a **text topic classifier** — classifying a short document
+  into `sports` / `politics` / `technology` / `health` — on the grounds that it is more
+  ML-native, runs on a laptop with no GPU until Stage 6, and attaches to every stage
+  naturally: a bag-of-words model *is* a matrix (1C), the class scores *are* probabilities
+  (1D), the loss *is* cross-entropy (1E), and the course ends at a transformer (Stage 6).
+- The early-stage worked example is now **three documents and four words** (d1, d2, d3), so
+  nothing is hidden. It carries two facts forward: the matrix is 4/12 non-zero (real text is
+  ~99% empty), and "always predict sports" already scores 67% (the metric trap, live).
+- Lesson 01 was **not** rewritten. It keeps its house-price example because the subject there
+  is the general idea of a loss function, and prices give the cleanest arithmetic. A short
+  "Where this sits in the running example" section was added instead, pointing forward to
+  Stage 1E where the thread meets cross-entropy.
+- Swapping again later is cheap: the thread is a table, one edit per row.
 
 **Next**
 - Read `hard-parts.md` in full.
@@ -181,7 +198,8 @@ incomplete in a specific, nameable way.
   structure works.
 - Return the diagnostic (Parts A, B, C) so Stage 1 can be personalised.
 - Then: **Lesson 01 re-visited** with Lesson 00 in place, followed by **Stage 2 — real
-  programming**, with the four-house numbers from Lesson 00 as the first program.
+  programming**, with the three-document bag-of-words matrix as the first program: write a
+  tokeniser and a word counter yourself, then check the code against the matrix built by hand.
 
 ---
 

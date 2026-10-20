@@ -48,7 +48,7 @@ repository exists to close.
 
 **The motivating gap, stated as a question:**
 
-> You want to predict house prices in Kampala. You have 10,000 listings.
+> You want to classify short pieces of text into topics. You have 10,000 labelled documents.
 > **What exactly is the machine doing, and why is the mathematics needed at all?**
 
 Hold that question. The whole course is the long answer to it.
@@ -275,32 +275,32 @@ again.
 
 ```
 1. There is a real relationship in the world.
-   e.g. price really does depend on area, location, age.
+   e.g. the topic really does depend on which words appear.
    We do not know it. We cannot know it. We can only hope to approximate it.
 
         ↓  Step 2 is a CHOICE made by a human
 
 2. We choose a family of functions to search.
-   e.g. "price = a·area + b·rooms + c"
+   e.g. "score(topic) = w_striker*count(striker) + w_goal*count(goal) + ..."
    The family is called a HYPOTHESIS CLASS.
    If the truth is not in the family, no amount of data will help.
 
         ↓  Step 3 is a CHOICE made by a human
 
-3. We choose a LOSS FUNCTION: what does "close" mean?
-   e.g. squared difference between predicted and true price.
+3. We choose a LOSS FUNCTION: what does "wrong" mean?
+   e.g. minus the log of the probability the model gave to the correct topic.
 
         ↓  Step 4 is where the trouble starts
 
 4. The quantity we actually want to minimise is:
-       R = expected loss over ALL possible houses.
-   We cannot compute this. We do not have all possible houses.
+       R = expected loss over ALL possible documents.
+   We cannot compute this. We do not have all possible documents.
    R is an EXPECTED VALUE.
 
         ↓  Step 5 is the whole statistical game
 
-5. So we estimate it from the houses we have:
-       L = average loss over our 10,000 listings.
+5. So we estimate it from the documents we have:
+       L = average loss over our 10,000 labelled documents.
    This is an EMPIRICAL MEAN. It is a different object from R.
    The two are connected only by the law of large numbers,
    which requires assumptions that real data violates.
@@ -308,7 +308,7 @@ again.
         ↓  Step 6
 
 6. We minimise L using a SEARCH PROCEDURE (gradient descent).
-   This finds numbers that are good for OUR 10,000 houses.
+   This finds numbers that are good for OUR 10,000 documents.
 
         ↓  Step 7
 
@@ -488,57 +488,88 @@ None of these questions are pedantic. Each one, left unasked, is how a useless s
 We will carry one problem through all eight stages. Not as an extra task — as the *spine* of the
 course.
 
-> **The problem:** predict the sale price of a house in Kampala, Uganda, from publicly listed
-> features.
+> **The problem:** given a short piece of text — a headline, a review, a support ticket —
+> decide which topic it belongs to. Four topics: `sports`, `politics`, `technology`, `health`.
 
 **Why this problem:**
 
-- It is real and local, so the numbers and the trade-offs are honest.
-- It is cheap. No GPU, no large dataset, no paid API.
-- It contains everything we need: a clear prediction target, noisy data, a real decision
-  (should we even predict this?), and a natural place for every stage to attach.
+- **It is ML-native.** This is the shape of the job people actually do: document routing,
+  moderation, tagging, support triage, spam filtering. Same problem, different data.
+- **It is cheap.** No GPU, no paid API, no huge download. A bag-of-words model trains in
+  seconds. A small transformer on a few thousand examples trains on a CPU in minutes.
+- **Every stage attaches naturally.** A bag-of-words model *is* a matrix (Stage 1C). The class
+  scores *are* probabilities (Stage 1D). The loss *is* cross-entropy (Stage 1E). The whole thing
+  ends at a transformer (Stage 6).
+- **The metric trap is at its sharpest**, because topic datasets are imbalanced. This is the
+  real, everyday version of the "99% accuracy" trap.
+- **Nothing is hidden.** In the early stages you can see every word of every document.
 
-**The four houses we will use for a long time** (prices in units of 100,000 UGX):
+**The tiny worked example** we will use for a long time — three documents, four words:
 
-| House | Area (sqm) | Rooms | Price (×100k UGX) |
-|---|---|---|---|
-| A | 40 | 1 | 1 |
-| B | 45 | 2 | 1 |
-| C | 50 | 2 | 1 |
-| D | 120 | 4 | 10 |
+| Doc | Words | Topic |
+|---|---|---|
+| d1 | striker, goal | sports |
+| d2 | striker, striker, match | sports |
+| d3 | bill | politics |
 
-Note that House D is 10× the price of the others. This is deliberate: one outlier among many
-ordinary cases is the single most important pattern in real data, and it will keep teaching us
-something at every stage.
+Which gives the **bag-of-words matrix** — one row per document, one column per word, a count
+where the word appears:
+
+$$
+\begin{array}{c|cccc|c}
+ & \text{striker} & \text{goal} & \text{match} & \text{bill} & \text{topic} \\
+\hline
+d1 & 1 & 1 & 0 & 0 & \text{sports} \\
+d2 & 2 & 0 & 1 & 0 & \text{sports} \\
+d3 & 0 & 0 & 0 & 1 & \text{politics}
+\end{array}
+$$
+
+**Your first task, right now, before any code. Answer these four:**
+
+1. **How many words are there in total?** (2 + 3 + 1 = 6)
+2. **How many distinct words?** (4: striker, goal, match, bill)
+3. **How many of the 12 cells in the matrix are non-zero?** (4) **What fraction of the matrix is
+   actually filled in?** ($4/12 = 1/3$)
+4. **If a model always answered "sports", what accuracy would it get?** (2 out of 3 = **67%**)
+
+Now sit with answers 3 and 4.
+
+**Answer 3 is a fact about all text data.** Real documents use thousands of distinct words, and
+almost every cell is zero. Real text matrices are roughly **99% empty**. That single fact is why
+text needs its own linear algebra, its own computational tricks, and its own hardware story
+later. You will meet it again in Stage 1C (sparse matrices), Stage 5 (why your laptop manages),
+and Stage 6 (embeddings, which are dense vectors precisely because sparse vectors are awkward).
+
+**Answer 4 is the metric trap, live, in three documents.** A model that has learned *nothing at
+all* — that just always says "sports" — scores 67% accuracy. If you later train a real model
+and it reports "71% accuracy", you have learned almost nothing about whether your model is
+good. **Accuracy on an imbalanced dataset is close to meaningless.** This is why Stage 3
+teaches precision, recall, and F1, and why the baseline in our pipeline is "always predict the
+most common class" — you must beat *that*, not zero.
+
+Hold onto both. They are the same lesson wearing different clothes: **a number means nothing
+until you know what it is a number *of*.**
 
 **What we will do with it, stage by stage:**
 
 | Stage | What happens to this problem |
 |---|---|
-| 1A | Compute mean, median, MSE, MAE on those four prices, by hand |
-| 1B | Treat the price as a function of a parameter; find the best constant by calculus |
-| 1C | Add area and rooms; fit a line by least squares, by hand |
-| 1D | Ask: how confident are we in the mean price? |
-| 2 | Write `mean`/`median`/`mse` in Python and check the by-hand numbers match |
-| 3 | Real dataset. Split. Baseline. Linear regression. Overfitting. Leakage. |
-| 4 | A small neural network on the same data. Debug a divergence. |
-| 5 | The same model in PyTorch, with checkpoints and a real experiment log |
-| 6 | Text from listing descriptions; embeddings; a small language model |
+| 1A | Counting words. Vocabulary size, document frequency. The mean of a set of counts, by hand |
+| 1B | A class score as a *function* of a weight. Find the best weight with calculus. Gradient descent, by hand |
+| 1C | The matrix above, generalised. A document is a **vector**. Matrix multiplication is literally "score each word by its weight". Sparsity |
+| 1D | Class scores become probabilities. The confusion matrix. Why answer 4 above is a trap. $P(\text{topic} \mid \text{text})$ vs $P(\text{text} \mid \text{topic})$ |
+| 1E | Entropy of a label distribution. Cross-entropy. Why the loss is a log at all. Information gain |
+| 2 | Write a **tokeniser** and a **bag-of-words counter** yourself. Build the matrix in code. **Check it against the by-hand matrix above** |
+| 3 | Real dataset. Split. Baseline: always predict the most common class. Logistic regression. Unigrams vs bigrams. Overfitting. Find a leak on purpose. Accuracy vs precision/recall vs F1 |
+| 4 | A small MLP on the same bag-of-words, then a **learned embedding table** — a matrix you train. Watch the loss curve. Debug a divergence |
+| 5 | The same model in PyTorch. Checkpoints, a real experiment log, a test that catches a real bug |
+| 6 | Proper subword tokenisation, pre-trained embeddings, attention, **a small transformer you write yourself**, then fine-tune a small pre-trained model |
 | 7 | A real hypothesis, an ablation study, and an honest write-up |
 
-**Your first task, right now, before any code.** Compute the mean and the median of the four
-prices.
-
-- Mean: $(1 + 1 + 1 + 10)/4 = 13/4 = 3.25$
-- Median: sort them → $1, 1, 1, 10$ → the middle value is $1$
-
-Now ask: **which one is the "typical" price?** Three houses cost 1, one costs 10. Most houses
-cost 1. The mean says 3.25 — a price that **no house in the dataset has**, and that would
-under-value every one of the cheap houses.
-
-Hold onto that feeling. It is the whole of Stage 1D and Stage 3 in one moment, and you will
-meet it again in Lesson 01, where a *loss function* is shown to make exactly this choice
-deliberately.
+**Why this example is easy to replace.** The thread is a table, not something built into the
+lessons. If a different problem suits you better, the rethreading is one edit per row, not a
+rewrite. The three-document example is deliberately tiny so that nothing is hidden.
 
 ---
 
@@ -741,9 +772,9 @@ and I would rather have it than a guess.
    *goal-directed* system. Which of these do modern large language models actually do?
 8. Why must the hypothesis be written before the experiment, and why must the experiment change
    one thing at a time?
-9. Using the four houses from §9: the mean price is 3.25 (×100k UGX) and the median is 1. Which
-   one is the "typical" house, and what would you tell a customer who asked "what do houses
-   cost around here?"
+9. Using the three documents in §9: a model that always answers "sports" gets 67% accuracy.
+   Explain why that number is close to meaningless, and name the metric you would use instead
+   and what it would tell you that accuracy does not.
 10. You read a paper that reports a large accuracy gain over the previous state of the art.
     Name three questions you would ask before believing it.
 
@@ -753,8 +784,8 @@ and I would rather have it than a guess.
 
 **Level 1 — recall and direct application**
 
-1. Compute the arithmetic mean and the median of the four house prices. Which is closer to
-   "the price of a typical house", and why?
+1. For the three documents in §9: count the total words, the distinct words, and the fraction
+   of the matrix that is non-zero. Why does that fraction matter so much for real text data?
 2. Write down the three roles (application development, ML engineering, research) and one
    sentence describing the standard of proof for each.
 3. List the eleven pipeline steps in order, from memory.
@@ -766,9 +797,10 @@ and I would rather have it than a guess.
    would it be called? (c) What business question decides which of the two you should use?
 5. A friend says: *"I trained it on 100,000 examples, so it must be good."* Name three things
    that number does not tell you.
-6. For the four-house dataset: suppose we choose squared error as the loss. Compute the loss at
-   $c = 3.25$ and at $c = 1$. Which does it prefer, and why? Now compute the same two for
-   absolute error. What is the *name* of the difference between what these two losses prefer?
+6. For the three documents in §9: (a) a rule that classifies a document as "sports" whenever it
+   contains the word "striker" — what accuracy does it get? (b) a rule that classifies every
+   document as "sports" — what accuracy? (c) Which is the *baseline*, and why must your real
+   model beat the baseline rather than beat zero?
 
 **Level 3 — synthesis and critique**
 
@@ -776,16 +808,16 @@ and I would rather have it than a guess.
    class) scores 95%. The model has 400 lines of code. Write a short paragraph to the team
    lead: what would you need to know before celebrating, and what is the most likely
    explanation for the 1% gain?
-8. Take the eight-step chain from §5.4. For a model that predicts house prices, name what
-   "the family of functions" and "the loss" are, in concrete terms. Then describe what happens
-   if the true price depends on something not in the feature list.
+8. Take the eight-step chain from §5.4. For the text-topic classifier, name what "the family of
+   functions" and "the loss" are, in concrete terms. Then describe what happens if the true topic
+   depends on something not in the word list.
 9. Design a test that would distinguish "the model learned the relationship" from "the model
-   memorised the training set", using only the four houses. What result would each hypothesis
+   memorised the training set", using only the three documents. What result would each hypothesis
    produce?
 
 **Level 4 — research practice**
 
-10. Write a one-paragraph hypothesis about the Kampala house-price problem, in the form:
+10. Write a one-paragraph hypothesis about the text-topic problem, in the form:
     *"If I ______, then ______ will improve, because ______."* It must be falsifiable and
     specific enough to be tested. Then name the baseline and the metric you would use to
     decide whether it worked.
@@ -830,8 +862,8 @@ You are ready for Lesson 01 when you can:
 - [ ] Give one example each of AI application development, ML engineering, and AI research.
 - [ ] List the eleven pipeline steps and name the three most-skipped.
 - [ ] Explain why "99% accuracy" might be a useless model.
-- [ ] Compute the mean and median of the four house prices and say which better represents a
-      typical house.
+- [ ] Count the words in the three documents, build the bag-of-words matrix, and explain why
+      the accuracy of "always predict sports" is a trap.
 - [ ] State the two differences between "search" and "learning" in today's AI systems, and say
       which capability modern AI systems lack entirely.
 - [ ] Say what "learning" adds to a program, in terms of what is human-written and what is

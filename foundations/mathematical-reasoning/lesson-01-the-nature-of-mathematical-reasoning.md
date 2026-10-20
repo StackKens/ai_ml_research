@@ -39,6 +39,29 @@ because most confusion in ML comes from accepting a claim of the wrong type.
 
 ---
 
+## Where this sits in the running example
+
+The running example for this course is a **text topic classifier** — given a headline, a review
+or a support ticket, decide which topic it belongs to. See
+[`lesson-00-the-landscape-what-ai-and-ml-actually-are.md` §9](../orientation/lesson-00-the-landscape-what-ai-and-ml-actually-are.md).
+
+**This lesson deliberately does not use it.** The subject here is the *general* idea of what a
+loss function is, and house prices give the cleanest possible arithmetic for showing two loss
+functions disagreeing about the same data. The running example meets its first loss function in
+**Stage 1E**, where cross-entropy appears — and by then you will know enough to see *why* it
+looks the way it does.
+
+What this lesson does contribute to the thread:
+
+| Section | What it gives the running example |
+|---|---|
+| §1 — the four kinds of statement | The vocabulary to tell a **definition** (what a token is) from a **model** (what a bag-of-words classifier is) from a **theorem** (what the law of large numbers guarantees) |
+| §2 — expected value vs empirical mean | The idea behind Step 4→5 of the chain: the loss you want (expected loss over all documents) is not the loss you can compute (average loss over your 10,000 documents) |
+| §2.5 — the three errors | The diagnosis for "my model is bad": is it the right *family* of functions, not enough *data*, or a broken *optimiser*? |
+| §3 — loss as a modelling decision | Why cross-entropy is a *choice* about what a wrong topic prediction costs, and why a different loss would make the model a different model |
+
+---
+
 ## 1. The four kinds of mathematical statement
 
 Most of what confuses people about AI is a confusion between these four. Each has different

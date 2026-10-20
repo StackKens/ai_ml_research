@@ -31,19 +31,35 @@ tutorials.
 One problem is carried through all eight stages, so each stage is a new **depth** on a single
 object rather than a new, unrelated subject:
 
-> **Predict the sale price of a house in Kampala, Uganda, from publicly listed features.**
+> **Classify a short piece of text into one of a few topics** — then, by Stage 6, build the
+> small transformer that does it.
 
-Four houses are used throughout the early stages, in units of 100,000 UGX:
+Three documents and four words are used throughout the early stages, so nothing is hidden:
 
-| House | Area (sqm) | Rooms | Price |
-|---|---|---|---|
-| A | 40 | 1 | 1 |
-| B | 45 | 2 | 1 |
-| C | 50 | 2 | 1 |
-| D | 120 | 4 | 10 |
+| Doc | Words | Topic |
+|---|---|---|
+| d1 | striker, goal | sports |
+| d2 | striker, striker, match | sports |
+| d3 | bill | politics |
 
-Mean = 3.25, median = 1. One outlier among ordinary cases — the most important pattern in real
-data, and it teaches something at every stage.
+```
+          striker  goal  match  bill
+d1           1      1      0      0     → sports
+d2           2      0      1      0     → sports
+d3           0      0      0      1     → politics
+```
+
+Only 4 of the 12 cells are filled — real text matrices are ~99% empty. And "always predict
+sports" already scores 67% accuracy, so accuracy alone tells you almost nothing. Both facts
+keep paying out at every stage: sparsity drives the linear algebra and the hardware story, and
+the imbalance drives the metrics.
+
+**Why this one:** it is the shape of the job people actually do (routing, moderation, tagging,
+support triage, spam filtering), it runs on a laptop with no GPU until Stage 6, and every stage
+attaches to it naturally — a bag-of-words model *is* a matrix, the class scores *are*
+probabilities, the loss *is* cross-entropy, and it ends at a transformer.
+
+**Swapping it out is cheap** — the thread is a table, one edit per row, not a rewrite.
 
 ## Directory map
 
@@ -112,6 +128,10 @@ ml-research/
 
 **Next:** read [`curriculum/hard-parts.md`](curriculum/hard-parts.md), then attempt Lesson 00 §15
 and §16 with the note closed, then return the diagnostic. After that, real programming (Stage 2)
-with the four-house numbers as the first program.
+with the three-document bag-of-words matrix as the first program: write a tokeniser and a word
+counter yourself, then check the code against the matrix you built by hand.
+
+**Pacing:** 3–5 hours per week, one concept per session. See the pacing table in
+[`curriculum/roadmap.md`](curriculum/roadmap.md).
 
 Last updated: 20 October 2026

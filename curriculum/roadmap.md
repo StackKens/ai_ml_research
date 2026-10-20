@@ -30,26 +30,92 @@ Stage 0 → Stage 1 transition, when the actual starting point is known.
 One problem is carried through **all eight stages**, so that each stage is a new *depth* on a
 single object rather than a new and unrelated subject.
 
-> **Predict the sale price of a house in Kampala, Uganda, from publicly listed features.**
+> **Classify a short piece of text into one of a few topics — then, by Stage 6, build the small
+> transformer that does it.**
+
+Concretely, the final problem is: given a headline, a review, or a support ticket, decide which
+of `sports`, `politics`, `technology`, `health` it belongs to.
+
+**Why this example and not something else:**
+
+| Requirement | How this example meets it |
+|---|---|
+| **ML-native.** It is what people actually build. | Document routing, moderation, tagging, support triage, spam filtering — all real jobs, all the same shape. |
+| **Runs on a laptop.** No GPU needed until Stage 6. | A bag-of-words model trains in seconds. A small transformer on a few thousand examples trains on CPU in minutes. |
+| **Every stage attaches naturally.** | Bag-of-words is *literally a matrix* (1C), the class scores are *literally probabilities* (1D), the loss is *literally cross-entropy* (1E), and the whole thing ends in a transformer (6). |
+| **The metric trap is at its sharpest.** | Topic datasets are imbalanced, so accuracy lies. This is the real, everyday version of the 99%-accuracy trap. |
+| **It hides nothing.** | You can see every word of every document in the early stages. |
+
+**The tiny worked example used in the early stages** (three documents, four-word vocabulary):
+
+| Doc | Words | Topic |
+|---|---|---|
+| d1 | striker, goal | sports |
+| d2 | striker, striker, match | sports |
+| d3 | bill | politics |
+
+Which gives the bag-of-words matrix, countable on your fingers:
+
+```
+          striker  goal  match  bill
+d1           1      1      0      0     → sports
+d2           2      0      1      0     → sports
+d3           0      0      0      1     → politics
+```
 
 | Stage | The thread |
 |---|---|
-| 0 | What a prediction is; why this is a *learning* problem and not a programming problem |
-| 1A | Four prices: `1, 1, 1, 10`. Mean, median, MSE, MAE — by hand |
-| 1B | Price as a function of a parameter. Find the minimum with calculus. Gradient descent, by hand |
-| 1C | Add area and rooms. Each house is a row vector. Fit a line by least squares |
-| 1D | Prices are random. Expected value vs empirical mean. How confident are we? |
-| 1E | Bucket prices into ranges. Entropy of a price bucket |
-| 2 | Write `mean`/`median`/`mse` yourself; check the by-hand numbers match the code |
-| 3 | Real dataset. Split. Baseline. Linear regression. Overfitting. Leakage, on purpose |
-| 4 | A small MLP. Watch the loss curve. Debug a divergence from first principles |
-| 5 | The same model in PyTorch. Checkpoints, a real experiment log, a test that catches a bug |
-| 6 | Listing descriptions as text. Embeddings. A small language model |
-| 7 | A real hypothesis: *"Does a transformer on listing descriptions beat a TF-IDF baseline
-| here?"* Ablate it honestly, including the parts that fail |
+| 0 | What a **label** and a **classifier** are. Why this is a *learning* problem and not a programming problem: you cannot write rules for "is this text about sports?" |
+| 1A | Counting words. Vocabulary size, document frequency. The mean of a set of counts, by hand |
+| 1B | A class score as a *function* of a weight. Find the best weight with calculus. Gradient descent, by hand |
+| 1C | **A document is a vector.** The matrix above. Matrix multiplication is *literally* "score each word by its weight" |
+| 1D | The class scores become probabilities. Confusion matrix. Why accuracy lies when classes are imbalanced. $P(\text{topic} \mid \text{text})$ vs $P(\text{text} \mid \text{topic})$ |
+| 1E | Entropy of a label distribution. Cross-entropy. Why the loss is a log. Information gain |
+| 2 | Write a **tokeniser** and a **bag-of-words counter** yourself. Build the matrix in code. Check it against the by-hand matrix above |
+| 3 | Real dataset. Split. Baseline (always predict the most common class). Logistic regression. Unigrams vs bigrams. Overfitting. Find a leak on purpose. Metrics: accuracy vs precision/recall vs F1 |
+| 4 | A small MLP on the same bag-of-words, then a **learned embedding table** (which is a matrix you train). Watch the loss curve. Debug a divergence |
+| 5 | The same model in PyTorch. Checkpoints, a real experiment log, a test that catches a real bug |
+| 6 | Proper tokenisation (subword), pre-trained embeddings, attention, **a small transformer you write yourself**, then fine-tune a small pre-trained model |
+| 7 | A real hypothesis: *"Does a fine-tuned transformer beat a TF-IDF baseline on this dataset?"* Ablate: attention on/off, embeddings frozen/trained, unigram vs bigram. Report honestly, including the parts that fail |
 
 **Rule:** every lesson locates itself in this thread. A lesson that cannot be connected to it is
 missing something.
+
+**Swapping it out:** the thread is defined by the table above, not baked into the lessons. If a
+different problem would suit you better, the rethreading is one edit per row, not a rewrite.
+The tiny worked example (three documents, four words) is deliberately tiny so that it can be
+replaced without loss.
+
+---
+
+## Pacing
+
+**Budget: 3–5 hours per week.** One solid session. This changes the *shape* of a session, not
+the content.
+
+| Block | Length | What happens |
+|---|---|---|
+| Orient | 5 min | Where are we, what did you produce last time |
+| Teach | 40 min | **One** concept. Not two. Not three. |
+| **Produce** | 60 min | You build or derive something. The note is closed. |
+| Note | 25 min | The polished note is written |
+| Record | 10 min | Mastery table, session log, error log, next lesson |
+| Commit | 5 min | One logical change, meaningful message |
+
+**Rules that follow from the budget:**
+
+- **One concept per session.** Two concepts means neither is learned.
+- **Exercises are trimmed to 2–3 per level**, not the full set. The full set stays in the note
+  as the extended track.
+- **A session that runs out of time is cut at the *note*, never at the "Produce" step.**
+  Produce is the session.
+- **Stage 2 (programming) runs as the same session as Stage 1 content**, alternating, because
+  3–5 hours is not enough to do them as two separate tracks. The rule: one session is either
+  mathematics *or* code, and they alternate week by week.
+- **Spaced review is not optional and not extra.** A 15-minute review at the start of a session
+  *is* part of the 40-minute teach block.
+- **Do not let a backlog build.** Two sessions in one week is a good week. Three is a week
+  where nothing was learned properly.
 
 ---
 

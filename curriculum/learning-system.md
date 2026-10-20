@@ -131,28 +131,55 @@ subject. Now there is one thread that runs through all of them.
 
 ### 3.1 The problem
 
-> **Predict the sale price of a house in Kampala, Uganda, from publicly listed features.**
+> **Classify a short piece of text into one of a few topics — then, by Stage 6, build the small
+> transformer that does it.**
 
-Chosen because it is real, local, cheap to work with, and — importantly — **it is already in
-your notes**. Lesson 01 uses it for the mean/median/MSE example and the worked example in §6.
-The retrofit is natural.
+Given a headline, a review, or a support ticket, decide which of `sports`, `politics`,
+`technology`, `health` it belongs to.
+
+**Why this one.** It is the shape of the job people actually do — document routing, moderation,
+tagging, support triage, spam filtering. It runs on a laptop. Every stage attaches to it
+naturally: a bag-of-words model *is* a matrix (1C), the class scores *are* probabilities (1D),
+the loss *is* cross-entropy (1E), and the whole thing ends at a transformer (Stage 6). And the
+metric trap is at its sharpest, because topic datasets are imbalanced and accuracy lies.
+
+**The tiny worked example**, used in the early stages so that nothing is hidden:
+
+| Doc | Words | Topic |
+|---|---|---|
+| d1 | striker, goal | sports |
+| d2 | striker, striker, match | sports |
+| d3 | bill | politics |
+
+```
+          striker  goal  match  bill
+d1           1      1      0      0     → sports
+d2           2      0      1      0     → sports
+d3           0      0      0      1     → politics
+```
+
+Three documents, four words, one matrix you can check on your fingers. Everything in Stages 1A
+to 1E happens on this, and it is deliberately small enough that no step is hidden.
+
+**Swapping it out later is cheap.** The thread is a table, not something baked into the lessons.
+One edit per row, not a rewrite.
 
 ### 3.2 The thread across every stage
 
 | Stage | The same problem, one layer deeper |
 |---|---|
-| **0 — Orientation** | What is a prediction? What does "learning" mean here? Why is this a *learning* problem and not a programming problem? |
-| **1A — Algebra** | Four prices: `1, 1, 1, 10` (in units of 100k UGX). Compute the mean, the median, the MSE, the MAE **by hand**. |
-| **1B — Calculus** | Make the price a *function* of a parameter. Where is the minimum? Derivative, set to zero, solve. You have now done gradient descent by hand. |
-| **1C — Linear algebra** | Add features: area, number of rooms, distance to centre. Each house is a **row vector**. Fit a line by least squares. The normal equations, by hand. |
-| **1D — Probability** | Prices are random. The mean price is an expected value; your 10,000 listings give an empirical mean. How confident are you? What is the sampling distribution of the mean? |
-| **1E — Discrete maths & info** | Bucket prices into ranges. What is the entropy of a price bucket? Why does a model that predicts the *most likely bucket* lose information? |
-| **2 — Python** | Write `mean`, `median`, `mse` yourself. Load the CSV. Check your by-hand numbers match the code. **The check is the lesson.** |
-| **3 — ML foundations** | Train/val/test split. Baseline: predict the mean. Linear regression. Overfitting: add features until it breaks. Leakage: find it on purpose. |
-| **4 — Deep learning** | A small MLP on the same data. Watch the loss curve. Debug a divergence from first principles. |
-| **5 — PyTorch** | Same model, in PyTorch. Compare against your hand-written version. Write a test that catches a real bug. |
-| **6 — Modern AI** | Text features (listings have descriptions). Embeddings. A small language model on listing descriptions. |
-| **7 — Research** | A real hypothesis: *"Does a transformer on listing descriptions beat a TF-IDF baseline on this dataset?"* Ablate it honestly, including the parts that fail. |
+| **0 — Orientation** | What is a label? A classifier? Why this is a *learning* problem and not a programming problem: you cannot write rules for "is this text about sports?" |
+| **1A — Algebra** | Counting words. Vocabulary size, document frequency. The mean of a set of counts, by hand. The three documents above |
+| **1B — Calculus** | A class score as a *function* of a weight. Where is the minimum? Derivative, set to zero, solve. You have now done gradient descent by hand |
+| **1C — Linear algebra** | A document is a **vector**; the corpus is a **matrix**. Matrix multiplication is literally "score each word by its weight". Least squares on that matrix |
+| **1D — Probability** | Class scores become probabilities. The confusion matrix. Why accuracy lies on imbalanced classes. $P(\text{topic} \mid \text{text})$ vs $P(\text{text} \mid \text{topic})$ |
+| **1E — Discrete maths & info** | Entropy of a label distribution. Cross-entropy. Why the loss is a log at all. Information gain |
+| **2 — Python** | Write a **tokeniser** and a **bag-of-words counter** yourself. Build the matrix in code. **Check it against the by-hand matrix above** — that check is the lesson |
+| **3 — ML foundations** | Real dataset. Split. Baseline: always predict the most common class. Logistic regression. Unigrams vs bigrams. Overfitting. Find a leak on purpose. Accuracy vs precision/recall vs F1 |
+| **4 — Deep learning** | A small MLP on the same bag-of-words, then a **learned embedding table** — which is a matrix you train. Watch the loss curve. Debug a divergence from first principles |
+| **5 — PyTorch** | The same model in PyTorch. Checkpoints, a real experiment log, a test that catches a real bug |
+| **6 — Modern AI** | Proper subword tokenisation, pre-trained embeddings, attention, **a small transformer you write yourself**, then fine-tune a small pre-trained model |
+| **7 — Research** | A real hypothesis: *"Does a fine-tuned transformer beat a TF-IDF baseline on this dataset?"* Ablate: attention on/off, embeddings frozen/trained, unigram vs bigram. Report honestly, including the parts that fail |
 
 ### 3.3 Why this works
 
@@ -160,12 +187,39 @@ The retrofit is natural.
 2. **Transfer is built in.** You keep re-meeting the same object at increasing depth, so the
    material is never *new* — only deeper.
 3. **It makes dependencies visible.** When linear algebra feels abstract, it is because you have
-   never used a matrix for anything. Here you use it to fit a line to houses.
+   never used a matrix for anything. Here you use it to score words.
 4. **It makes "what came before" automatic.** You always know where you are.
 5. **It produces artifacts.** By Stage 7 you have a real repository of real experiments.
+6. **It is ML-native.** Every stage is doing something a working ML engineer does daily.
 
 **Rule:** every lesson must locate itself in the thread. If a lesson cannot be connected to the
 running example, that is a sign the lesson is missing something.
+
+### 3.4 Pacing: 3–5 hours per week
+
+One solid session per week. The consequence is not less content — it is **one concept per
+session, and the session is never cut at the "Produce" step.**
+
+| Block | Minutes |
+|---|---|
+| Orient + spaced review | 5 |
+| Teach one concept | 40 |
+| **Produce** (you build or derive something, note closed) | 60 |
+| Write the polished note | 25 |
+| Record (mastery, log, error log, next lesson) | 10 |
+| Commit | 5 |
+
+**Rules that follow from the budget:**
+
+- One concept per session. Two means neither is learned.
+- Exercises are trimmed to **2–3 per level**; the full set stays in the note as the extended
+  track.
+- If time runs short, cut the note, never the Produce step.
+- Stage 1 mathematics and Stage 2 programming **alternate week by week** rather than running
+  as two parallel tracks. At 3–5 hours, two tracks means both get starved.
+- Spaced review is part of the teach block, not extra. 15 minutes at the start of the session.
+- A backlog is a failure mode. Two sessions in a week is good. Three in a week is a week where
+  nothing was learned properly.
 
 ---
 
@@ -185,7 +239,7 @@ must be *answered*.
 | **How it works** | The mechanism, with every intermediate step shown |
 | **Worked examples** | Real numbers, all steps. At least one you can redo with a pencil. |
 | **Where it breaks** | Boundary conditions, counterexamples, the assumptions and what each buys |
-| **The running example** | Where this sits in the Kampala thread |
+| **The running example** | Where this sits in the text-topic-classification thread |
 | **Common mistakes** | What people get wrong, why it seems reasonable, how to spot it |
 | **Connections** | Backward links and forward links |
 | **Summary** | The essential ideas, in a form you could revise from |
