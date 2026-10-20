@@ -1,36 +1,62 @@
 # Lesson 00 — The Landscape: What AI, ML, and Research Engineering Actually Are
 
 > **Stage:** 0 — Orientation and Diagnostic
-> **Session:** Day 1 (revised), 20 October 2026
+> **Sessions:** A, B, C (see below) — one per week at the current pace
 > **Status:** first pass — will be revised once the diagnostic is returned
 > **Prerequisite for:** everything in this repository
+> **Companion:** [`hard-parts.md`](../../curriculum/hard-parts.md) (read it before Session A)
 
 ---
+
+## How to use this note
+
+This is one note, but it is **three sessions**, because the pace is 3–5 hours a week and one
+concept per session. Each session has its own objectives, its own recall questions, and its own
+exercises.
+
+```
+  SESSION A  Orientation: what this field is          ← week 1
+      │
+      ▼
+  SESSION B  Learning from data: the core idea        ← week 2
+      │
+      ▼
+  SESSION C  Doing research: pipeline, roles, traps   ← week 3
+```
+
+**The rule for each session:**
+
+1. Read **only up to the next marker**. Do not read ahead — reading ahead is what makes the next
+   session feel like a review instead of new material.
+2. Do the **recall questions with the note closed**. Produce, do not recognise.
+3. Do the **exercises**. Two or three is enough. The rest are the extended track.
+4. Write your answers into the [error log](../../curriculum/progress.md) if you got anything
+   wrong.
+
+**If you only have 40 minutes:** read the session, do the recall questions, skip the exercises.
+That is still a session — a partial one, but a real one.
+
+---
+---
+
+# SESSION A — Orientation: what this field is
 
 ## Learning objectives
 
-By the end of this lesson you should be able to:
+By the end of Session A you should be able to:
 
-1. State, in your own words, the difference between **AI**, **ML**, and **deep learning** — and
-   give a concrete example of each.
-2. Say what **intelligence** means *operationally*, and what today's ML systems actually do
-   (and what they do not do).
-3. Explain what "**learning from data**" means in terms of a program, using a sentence you could
-   say out loud.
-4. Walk through the **full chain** from "there is a relationship in the world" to "here is a
-   model", and name the step where mathematics takes over from guesswork.
-5. Describe the **complete pipeline of an ML project** — every stage from raw data to a
-   monitored deployed system.
-6. Explain the difference between **AI application development**, **ML engineering**, and
-   **AI research**, and what different standards of proof apply to each.
-7. Describe the **actual weekly work** of a research engineer, step by step.
-8. Recognise the **top traps** you are about to walk into, so you can see them coming.
+1. Say what "intelligence" means *operationally*, and what today's ML systems actually do and
+   do not do.
+2. State the difference between **AI**, **ML**, and **deep learning**, with a concrete example of
+   each.
+3. Recognise the seven common misconceptions, and say why each is tempting.
+4. Explain in one sentence what a *model* is, without claiming it learned anything real.
 
 ---
 
-## 1. What was there before this
+## A1. What was there before this
 
-This is Lesson 00, so let me set the starting point honestly.
+Let me set the starting point honestly.
 
 **What you already have.** You have an Information Technology background. That means you can
 write code. You have probably written programs that do something specific: take input, apply
@@ -64,7 +90,7 @@ are for. We are going to build the picture first, then fill in the mathematics.
 
 ---
 
-## 2. Where you are going, before we go anywhere
+## A2. Where you are going, before we go anywhere
 
 Here is the entire journey, so you know what the pieces are for.
 
@@ -90,12 +116,12 @@ Three things to hold in mind while you look at that table:
 
 ---
 
-## 3. What "intelligence" means, and why the honest answer is uncomfortable
+## A3. What "intelligence" means, and why the honest answer is uncomfortable
 
 Most AI courses open with a grand definition. This one will not, because there is no agreed
 one, and pretending otherwise teaches you to accept confident nonsense.
 
-### 3.1 The three candidate meanings
+### A3.1 The three candidate meanings
 
 **Search.** The system explores possible actions and picks the best one it can find.
 
@@ -108,7 +134,7 @@ having been retrained for that environment.
 **Goal-directedness.** The system pursues its own objectives, decides what to work on, and
 persists.
 
-### 3.2 What today's systems actually do
+### A3.2 What today's systems actually do
 
 Here is the honest scorecard for modern deep learning systems:
 
@@ -131,7 +157,7 @@ notice when it has been wrong for a year.
 > A research engineer who knows exactly what their system does *not* do will make far better
 > decisions about where to use it than one who believes the system is "thinking".
 
-### 3.3 The working definition I will use
+### A3.3 The working definition I will use
 
 For the rest of this repository, I will use:
 
@@ -148,7 +174,7 @@ A human research engineer supplies all three. That is the job.
 
 ---
 
-## 4. AI, ML, and deep learning: the actual difference
+## A4. AI, ML, and deep learning: the actual difference
 
 This is a question in every interview and most people answer it vaguely. Here is the precise
 version.
@@ -169,7 +195,7 @@ ARTIFICIAL INTELLIGENCE
                       └── (mostly) trained with gradient descent on large data
 ```
 
-### 4.1 The differences that actually matter
+### A4.1 The differences that actually matter
 
 | | AI (broad) | Machine learning | Deep learning |
 |---|---|---|---|
@@ -179,14 +205,14 @@ ARTIFICIAL INTELLIGENCE
 | **When it is better than the alternative** | Few cases, high stakes, explainability | Many cases, patterns in data | Unstructured data, lots of it |
 | **Classic example** | A rules engine for tax | Logistic regression for churn | A CNN for X-rays |
 
-### 4.2 The most important sentence in this section
+### A4.2 The most important sentence in this section
 
 > **Deep learning is not a different goal. It is a different way to build the same thing.**
 
 A CNN and a logistic regression both do classification. The CNN gets better results on images.
 It is not "smarter at being AI" — it is a better *model family* for a particular kind of data.
 
-### 4.3 A worked example of all three
+### A4.3 A worked example of all three
 
 Task: **decide whether a bank loan application should be approved.**
 
@@ -208,12 +234,111 @@ hard requirement for interpretability. That requirement can outweigh accuracy.
 
 ---
 
-## 5. What "learning from data" actually means
+## A5. Common misconceptions, and why they are tempting
+
+**"AI is a thing that is either working or not."**
+No. AI is a field of approaches, most of which have well-understood failure modes and
+performance ceilings. Saying "the AI is broken" tells you nothing.
+
+**"Deep learning replaced the older methods."**
+No. It took over a large part of *vision and language* because that data is unstructured and
+hard to featurise. On structured/tabular data, gradient-boosted trees are still often better,
+cheaper, and more interpretable. Know when to use what.
+
+**"More data always helps."**
+No. More data helps if the model is *underfitting* (approximation error) and the new data is
+from the same distribution. If the model is overfitting, more data of the same kind helps
+slowly. If the distribution has shifted, more of the *wrong* data actively hurts. And data
+collection is not free — the error shrinks like $1/\sqrt{n}$, so four times the data halves the
+error.
+
+**"The model learned it, so it must be right."**
+The model learned *some numbers*. It learned them from *your data*, under *your loss*, inside
+*your chosen architecture*. Every one of those four is a place for an error to hide.
+
+**"A high score means the model is good."**
+A high score means the model is good *at the thing you measured, on the data you measured it
+on*. Those are narrow claims, and the gap between them and the claim you want to make is where
+disasters live.
+
+**"I understand it because I followed along."**
+This is the most important one in the lesson, and it is about *you*, not about AI. Familiarity
+feels exactly like understanding. The only way to tell them apart is to try to produce the
+thing without the source in front of you. That is why this repository requires you to *produce*
+rather than *recognise*, and why the mastery table records evidence and not impressions.
+
+**"I need to finish the mathematics before I can start building."**
+No. You need the *idea* of the mathematics, and you need it in the right order. Stage 2 runs in
+parallel with Stage 1 for exactly this reason. And gaps you hit while working are gaps you
+remember; gaps you anticipate in the abstract are gaps you forget.
+
+---
+
+## Session A — Questions for active recall
+
+Answer these **without looking back at the note**. These are not multiple choice and there is no
+fastest way through them. If you cannot answer one, say so plainly — that is useful information,
+and I would rather have it than a guess.
+
+1. Give one real example of a *search* system, one of a *learning* system, and one of a
+   *goal-directed* system. Which of these do modern large language models actually do?
+2. In one sentence, and without using the word "statistics": what is the difference between a
+   normal program and a learning system?
+3. Your model gets 99% accuracy on a dataset where 1% of cases are fraud. What is the model
+   most likely doing?
+4. "I trained it on 100,000 examples, so it must be good." Name three things that number does
+   not tell you.
+5. Give one concrete example each of AI application development, ML engineering, and AI
+   research. For each, say what the standard of proof is.
+6. Choose one paper or blog post about ML from the last month. Write the three lines: the
+   claim, the baseline it beats, and one thing that would make you doubt it. Keep this — you
+   will do this every week from here on.
+
+---
+
+## Session A — Exercises
+
+**Level 1 — recall and direct application**
+
+1. Write down the three roles (application development, ML engineering, research) and one
+   sentence describing the standard of proof for each.
+
+**Level 2 — reasoning and application**
+
+2. You are given a dataset of customer churn with 5% churners. A colleague reports 95% accuracy.
+   (a) What trivial model achieves 95%? (b) What would a better metric look like, and what
+   would it be called? (c) What business question decides which of the two you should use?
+
+**Level 4 — research practice**
+
+3. Choose one paper or blog post about ML from the last month. Write the three lines: the
+   claim, the baseline it beats, and one thing that would make you doubt it. Keep this — you
+   will do this every week from here on.
+
+---
+---
+
+# SESSION B — Learning from data: the core idea
+
+## Learning objectives
+
+By the end of Session B you should be able to:
+
+1. Explain what "**learning from data**" means in terms of a program, using a sentence you could
+   say out loud.
+2. Walk through the **eight-step chain** from "there is a relationship in the world" to "here is
+   a model", and name the step where mathematics takes over from guesswork.
+3. Say which steps of that chain are **human choices**.
+4. Build a bag-of-words matrix by hand and say two things about it that matter for real text.
+
+---
+
+## B1. What "learning from data" actually means
 
 This is the heart of the lesson. If you get this one right, the rest of the course makes sense.
 If you get it wrong, everything downstream will feel like memorisation.
 
-### 5.1 The core sentence
+### B1.1 The core sentence
 
 > **A normal program has the rules written by a human. A learning system has the rules
 > *approximated from data*, by a procedure that adjusts numbers inside the program until the
@@ -222,36 +347,44 @@ If you get it wrong, everything downstream will feel like memorisation.
 Let me make that concrete, because "rules approximated from data" is easy to nod at and hard
 to actually picture.
 
-### 5.2 Two programs, side by side
+### B1.2 Two programs, side by side
 
-**A normal program** (predicting a price from a fixed rule):
+**A normal program** (predicting a topic from a fixed rule):
 
 ```python
-def predict_price(area):
-    return area * 500_000
+def classify(text):
+    if "striker" in text or "goal" in text:
+        return "sports"
+    if "bill" in text or "parliament" in text:
+        return "politics"
+    return "unknown"
 ```
 
-Everything is decided by the human who wrote `500_000`. The data never enters. If the world
-changes and prices double, this program is still confidently wrong.
+Everything is decided by the human who wrote those rules. The data never enters. If the world
+changes and the vocabulary of sport changes, this program is still confidently wrong.
 
-**A learning system** (the same task, but the number comes from data):
+**A learning system** (the same task, but the words and their weights come from data):
 
 ```python
-def predict_price(area, price_per_unit):
-    return area * price_per_unit
+def classify(text, weights):
+    score = sum(weights.get(word, 0) for word in tokenize(text))
+    return "sports" if score > 0 else "politics"
 
-# Now: how do we get price_per_unit?
+# Now: how do we get `weights`?
 #
-#   Option A (programmer):   price_per_unit = 500_000      <- a human decided
-#   Option B (learned):      fit it from past sales         <- the data decided
+#   Option A (programmer):  weights = {"striker": 1, "goal": 1, "bill": -1}
+#                                       ^ a human decided
+#   Option B (learned):     fit them from 10,000 labelled documents
+#                                       ^ the data decided
 ```
 
-That is the whole difference. **Option B is learning.** One number moved from "written by a
-human" to "worked out from data."
+**That is the whole difference.** One table of numbers moved from "written by a human" to
+"worked out from data".
 
-### 5.3 Scaling that up: what is actually being estimated
+### B1.3 Scaling that up: what is actually being estimated
 
-In a real model there is not one number. There are millions. But the *structure* is identical:
+In a real model there is not one table. There are millions of numbers. But the *structure* is
+identical:
 
 | Component | In a normal program | In a learning system |
 |---|---|---|
@@ -268,7 +401,7 @@ In a real model there is not one number. There are millions. But the *structure*
 > deciding what matters. It is the machine estimating numbers, inside a structure you chose,
 > according to a score you defined, using data that may or may not match reality.
 
-### 5.4 The chain, end to end
+### B1.4 The chain, end to end
 
 This is the spine of the whole field. Follow it carefully — each step has a name you will meet
 again.
@@ -327,163 +460,7 @@ judgement entered.** The "architecture" and the "loss" are choices with conseque
 
 ---
 
-## 6. The complete pipeline of an ML project
-
-Almost every beginner thinks an ML project is: get data → train model → done. Here is what it
-actually is.
-
-```
- ┌────────────────────────────────────────────────────────────────┐
- │ 1. FRAME THE PROBLEM                                            │
- │    What are we predicting? For whom? What decision follows?    │
- │    What does a mistake cost?                                    │
- │    ⚠ Most projects die here, and nobody notices.               │
- ├────────────────────────────────────────────────────────────────┤
- │ 2. GET DATA + UNDERSTAND IT                                    │
- │    Where does it come from? How many rows?                     │
- │    What's missing? What's wrong? What's duplicated?            │
- │    ⚠ Look at it. Actually plot it. Read 20 rows.               │
- ├────────────────────────────────────────────────────────────────┤
- │ 3. CLEAN IT                                                    │
- │    Fix types, fix units, handle missing values,                │
- │    find and remove errors, deal with outliers deliberately.    │
- │    ⚠ This is usually more work than the modelling.            │
- ├────────────────────────────────────────────────────────────────┤
- │ 4. SPLIT (before any preprocessing that learns)                │
- │    train / validation / test.                                  │
- │    ⚠ Splitting LATE is how data leakage happens.               │
- ├────────────────────────────────────────────────────────────────┤
- │ 5. FEATURES (representation)                                   │
- │    Turn raw rows into numbers the model can use.                │
- │    Scaling, encoding, embeddings.                              │
- ├────────────────────────────────────────────────────────────────┤
- │ 6. CHOOSE A BASELINE                                           │
- │    The simplest thing that could work. Record its number.      │
- │    ⚠ Without this, "91%" means nothing.                        │
- ├────────────────────────────────────────────────────────────────┤
- │ 7. MODEL + LOSS + OPTIMISER                                    │
- │    Train. Watch the loss curve. Fix what the curve tells you.  │
- ├────────────────────────────────────────────────────────────────┤
- │ 8. EVALUATE PROPERLY                                           │
- │    On validation. With the right metric. With error analysis.  │
- │    Compare against the baseline. Run ablations.                │
- ├────────────────────────────────────────────────────────────────┤
- │ 9. TEST ONCE                                                   │
- │    The held-out set. Now, and then. Not before.                │
- ├────────────────────────────────────────────────────────────────┤
- │ 10. DEPLOY                                                     │
- │     Package it. Monitor it. Detect when the world changes.     │
- │     ⚠ Deployment is where most models actually fail.           │
- ├────────────────────────────────────────────────────────────────┤
- │ 11. MAINTAIN                                                    │
- │     Retrain. Monitor for drift. Record what you learned.       │
- └────────────────────────────────────────────────────────────────┘
-```
-
-**The three things people skip, in order of how often they skip them:**
-
-1. **Step 1 (frame the problem).** People train a model before agreeing on what the model is
-   *for*. Then they discover the metric was wrong.
-2. **Step 6 (baseline).** Without it, no improvement is measurable.
-3. **Step 9 discipline.** Touching the test set early is invisible and permanent.
-
-**Notice that steps 1–6 have nothing to do with neural networks.** This is the honest answer to
-"why is my model not working": usually it is steps 2, 3, or 6.
-
----
-
-## 7. The three roles, and their different standards of proof
-
-You will spend your career moving between these. Knowing which one you are in tells you how
-much evidence a claim needs.
-
-| | **AI application development** | **ML engineering** | **AI research** |
-|---|---|---|---|
-| **Optimises for** | A working product, on time, within spec | A reliable, reproducible, engineered system | A new or better-understood result |
-| **Deliverable** | A deployed system | A maintained pipeline | A finding, a method, a critical analysis |
-| **The question** | "Does it do the job?" | "Will it keep working, and will we know if it stops?" | "Is this true, and how sure are we?" |
-| **Standards of proof** | It works on the spec cases | It works reliably and is maintainable | Controlled comparison, stated assumptions, quantified uncertainty, honest limitations |
-| **Failure mode** | Solving the wrong problem well | Sophistication without rigour; silent fragility | Novelty without evidence |
-
-**Why the order matters for your learning.** The order in this repository is foundations-first
-because of the third column. A research claim that is not backed by controlled evidence and a
-stated uncertainty **is not a result** — it is an anecdote. The foundational stages install the
-standards of proof *before* the habits of shipping are learned. It is much harder to learn
-rigour later than to learn it now.
-
-**But:** a working demo can be a legitimate success in application work. The mistake is applying
-research standards to an application, or application standards to research. Know which one
-you are in.
-
----
-
-## 8. What a research engineer actually does all week
-
-This is the part nobody tells you, and the gap between this and "learning to code an LSTM" is
-enormous.
-
-```
-A TYPICAL WEEK OF RESEARCH WORK
-
-MON    Read. 2-3 papers. Not the method — the ABSTRACT, the FIGURES, the
-       EXPERIMENTAL SETUP, the LIMITATIONS section. Write one line per paper:
-       claim / baseline / what would make me doubt it.
-
-TUE    Reproduce. Run someone else's published result on their data or
-       your data. Usually it does not work. Find out why. THIS IS THE JOB.
-       The gap you find is more valuable than the result.
-
-WED    Baseline. Implement the simplest thing that could work. Get a number.
-       This number is your reference for everything that follows.
-
-THU    Change one thing. One. Write down the hypothesis first:
-       "If I add feature X, then metric Y should improve, because Z."
-       Run it. Measure. Record.
-
-FRI    Analyse. Where does the model fail? On which examples? Is the
-       improvement real or noise? Write it up honestly, INCLUDING the
-       parts that did not work.
-
-ALWAYS Seed everything. Log everything. Commit every change with a
-       message that says WHAT changed and WHY. Record the commit hash
-       next to every number you report.
-```
-
-### 8.1 The four habits that separate researchers from people who train models
-
-**1. Write the hypothesis before the experiment.** Not after. A hypothesis written afterwards is
-a rationalisation, and you cannot tell the difference — which is exactly why you write it first.
-
-**2. Change one thing at a time.** If you change three things and the metric moves by 2%, you
-have learned nothing about *why*. You have learned that *something* moved.
-
-**3. Record failures.** Most of what a researcher knows is "this did not work, and here is why".
-It is almost never written down, and it is the most valuable part of the job.
-
-**4. Report honestly, including the negative results.** A result with a stated limitation is
-useful. A result with hidden limitations is a trap you have set for whoever reads it — often
-yourself, in six months.
-
-### 8.2 The metric trap, concretely
-
-A colleague says: *"I trained a model, it gets 93% accuracy, so it works."*
-
-Here is what is missing from that sentence:
-
-- **93% of what?** A dataset where 7% are positive? Then "always predict negative" scores 93%.
-- **What was the baseline?** If the trivial model gets 92%, the model has added 1% and 40 lines
-  of code.
-- **On which data?** The test set it has never seen, or the training set it memorised?
-- **What does a mistake cost?** Missing a fraud case and falsely flagging a customer are not
-  equally bad, and a single metric cannot represent both.
-- **How confident are we?** With 200 test cases, 93% vs 91% is not a meaningful difference. You
-  need to know the uncertainty.
-
-None of these questions are pedantic. Each one, left unasked, is how a useless system ships.
-
----
-
-## 9. The running example, started
+## B2. The running example, started
 
 We will carry one problem through all eight stages. Not as an extra task — as the *spine* of the
 course.
@@ -573,81 +550,217 @@ rewrite. The three-document example is deliberately tiny so that nothing is hidd
 
 ---
 
-## 10. Common misconceptions, and why they are tempting
+## Session B — Questions for active recall
 
-**"AI is a thing that is either working or not."**
-No. AI is a field of approaches, most of which have well-understood failure modes and
-performance ceilings. Saying "the AI is broken" tells you nothing.
-
-**"Deep learning replaced the older methods."**
-No. It took over a large part of *vision and language* because that data is unstructured and
-hard to featurise. On structured/tabular data, gradient-boosted trees are still often better,
-cheaper, and more interpretable. Know when to use what.
-
-**"More data always helps."**
-No. More data helps if the model is *underfitting* (approximation error) and the new data is
-from the same distribution. If the model is overfitting, more data of the same kind helps
-slowly. If the distribution has shifted, more of the *wrong* data actively hurts. And data
-collection is not free — the error shrinks like $1/\sqrt{n}$, so four times the data halves the
-error.
-
-**"The model learned it, so it must be right."**
-The model learned *some numbers*. It learned them from *your data*, under *your loss*, inside
-*your chosen architecture*. Every one of those four is a place for an error to hide.
-
-**"A high score means the model is good."**
-A high score means the model is good *at the thing you measured, on the data you measured it
-on*. Those are narrow claims, and the gap between them and the claim you want to make is where
-disasters live.
-
-**"I understand it because I followed along."**
-This is the most important one in the lesson, and it is about *you*, not about AI. Familiarity
-feels exactly like understanding. The only way to tell them apart is to try to produce the
-thing without the source in front of you. That is why this repository requires you to *produce*
-rather than *recognise*, and why the mastery table records evidence and not impressions.
-
-**"I need to finish the mathematics before I can start building."**
-No. You need the *idea* of the mathematics, and you need it in the right order. Stage 2 runs in
-parallel with Stage 1 for exactly this reason. And gaps you hit while working are gaps you
-remember; gaps you anticipate in the abstract are gaps you forget.
+1. Name the eight steps in the chain from "there is a relationship in the world" to "here is a
+   model". Which one is a purely human choice? Which two?
+2. Step 4 of that chain cannot be computed. Explain why, and say what step 5 does instead.
+3. Using the three documents in B2: a model that always answers "sports" gets 67% accuracy.
+   Explain why that number is close to meaningless, and name the metric you would use instead
+   and what it would tell you that accuracy does not.
 
 ---
 
-## 11. The traps ahead — a preview
+## Session B — Exercises
 
-This section exists so you can *see* the traps. The full register is
-[`../curriculum/hard-parts.md`](../../curriculum/hard-parts.md), and it is worth reading now, in
-full, because several of these will cost you weeks.
+**Level 1 — recall and direct application**
 
-**The ones that catch nearly everyone:**
+1. For the three documents in B2: count the total words, the distinct words, and the fraction
+   of the matrix that is non-zero. Why does that fraction matter so much for real text data?
 
-1. **Your test set stops being a test set** the first time you look at it and change something.
-   Invisible, permanent, and it makes all your later numbers optimistic.
-2. **Data leakage** — the score looks impossibly good, and it is, for the wrong reason.
-3. **A metric that does not match the question** — 99% accuracy on a 1% positive class.
-4. **No baseline** — so "91%" has nothing to be compared against.
-5. **Reproducibility as an afterthought** — "it gave 94% last Tuesday" and nobody can reproduce it.
-6. **The model does not learn, and you change the architecture** when the real cause is a
-   learning rate, a badly scaled input, or a one-character bug in the loss function.
-7. **Probability skipped** because "the algebra is fine". It is not a separate subject; it is
-   *the* subject.
-8. **Tutorial hell** — the feeling of progress with none of the capability.
+**Level 2 — reasoning and application**
 
-**The ones that are conceptually hardest, in order:**
+2. For the three documents in B2: (a) a rule that classifies a document as "sports" whenever it
+   contains the word "striker" — what accuracy does it get? (b) a rule that classifies every
+   document as "sports" — what accuracy? (c) Which is the *baseline*, and why must your real
+   model beat the baseline rather than beat zero?
 
-1. $\mathbb{E}[X]$ vs $\bar{X}$ — a property of a distribution vs a computation on a sample.
-2. Estimator bias and variance — "the average of many samples is the truth" is *close*, and
-   *close* is where the errors live.
-3. Probability vs likelihood — same notation, different meaning, opposite conclusions.
-4. The chain rule — because backpropagation is nothing else.
-5. Matrix shapes and dimensions — silent when wrong.
+**Level 3 — synthesis and critique**
 
-**Read [`hard-parts.md`](../../curriculum/hard-parts.md) before Lesson 01.** It is 20 minutes of
-reading that will save you weeks.
+3. Take the eight-step chain from B1.4. For the text-topic classifier, name what "the family of
+   functions" and "the loss" are, in concrete terms. Then describe what happens if the true topic
+   depends on something not in the word list.
+4. Design a test that would distinguish "the model learned the relationship" from "the model
+   memorised the training set", using only the three documents. What result would each hypothesis
+   produce?
+
+---
+---
+
+# SESSION C — Doing research: the pipeline, the roles, the traps
+
+## Learning objectives
+
+By the end of Session C you should be able to:
+
+1. List the **eleven steps** of an ML project pipeline, and name the three people skip most
+   often — and what the consequence of each skip is.
+2. Explain the difference between **AI application development**, **ML engineering**, and
+   **AI research**, and what different standards of proof apply to each.
+3. Describe the **actual weekly work** of a research engineer, step by step.
+4. Describe the **scientific method** as it applies to ML, and explain why the hypothesis comes
+   *before* the experiment.
+5. Name the **top traps** ahead, so you can see them coming.
 
 ---
 
-## 12. The scientific method, applied to ML
+## C1. The complete pipeline of an ML project
+
+Almost every beginner thinks an ML project is: get data → train model → done. Here is what it
+actually is.
+
+```
+ ┌────────────────────────────────────────────────────────────────┐
+ │ 1. FRAME THE PROBLEM                                            │
+ │    What are we predicting? For whom? What decision follows?    │
+ │    What does a mistake cost?                                    │
+ │    ⚠ Most projects die here, and nobody notices.               │
+ ├────────────────────────────────────────────────────────────────┤
+ │ 2. GET DATA + UNDERSTAND IT                                    │
+ │    Where does it come from? How many rows?                     │
+ │    What's missing? What's wrong? What's duplicated?            │
+ │    ⚠ Look at it. Actually plot it. Read 20 rows.               │
+ ├────────────────────────────────────────────────────────────────┤
+ │ 3. CLEAN IT                                                    │
+ │    Fix types, fix units, handle missing values,                │
+ │    find and remove errors, deal with outliers deliberately.    │
+ │    ⚠ This is usually more work than the modelling.            │
+ ├────────────────────────────────────────────────────────────────┤
+ │ 4. SPLIT (before any preprocessing that learns)                │
+ │    train / validation / test.                                  │
+ │    ⚠ Splitting LATE is how data leakage happens.               │
+ ├────────────────────────────────────────────────────────────────┤
+ │ 5. FEATURES (representation)                                   │
+ │    Turn raw rows into numbers the model can use.                │
+ │    Scaling, encoding, embeddings.                              │
+ ├────────────────────────────────────────────────────────────────┤
+ │ 6. CHOOSE A BASELINE                                           │
+ │    The simplest thing that could work. Record its number.      │
+ │    ⚠ Without this, "91%" means nothing.                        │
+ ├────────────────────────────────────────────────────────────────┤
+ │ 7. MODEL + LOSS + OPTIMISER                                    │
+ │    Train. Watch the loss curve. Fix what the curve tells you.  │
+ ├────────────────────────────────────────────────────────────────┤
+ │ 8. EVALUATE PROPERLY                                           │
+ │    On validation. With the right metric. With error analysis.  │
+ │    Compare against the baseline. Run ablations.                │
+ ├────────────────────────────────────────────────────────────────┤
+ │ 9. TEST ONCE                                                   │
+ │    The held-out set. Now, and then. Not before.                │
+ ├────────────────────────────────────────────────────────────────┤
+ │ 10. DEPLOY                                                     │
+ │     Package it. Monitor it. Detect when the world changes.     │
+ │     ⚠ Deployment is where most models actually fail.           │
+ ├────────────────────────────────────────────────────────────────┤
+ │ 11. MAINTAIN                                                    │
+ │     Retrain. Monitor for drift. Record what you learned.       │
+ └────────────────────────────────────────────────────────────────┘
+```
+
+**The three things people skip, in order of how often they skip them:**
+
+1. **Step 1 (frame the problem).** People train a model before agreeing on what the model is
+   *for*. Then they discover the metric was wrong.
+2. **Step 6 (baseline).** Without it, no improvement is measurable.
+3. **Step 9 discipline.** Touching the test set early is invisible and permanent.
+
+**Notice that steps 1–6 have nothing to do with neural networks.** This is the honest answer to
+"why is my model not working": usually it is steps 2, 3, or 6.
+
+---
+
+## C2. The three roles, and their different standards of proof
+
+You will spend your career moving between these. Knowing which one you are in tells you how
+much evidence a claim needs.
+
+| | **AI application development** | **ML engineering** | **AI research** |
+|---|---|---|---|
+| **Optimises for** | A working product, on time, within spec | A reliable, reproducible, engineered system | A new or better-understood result |
+| **Deliverable** | A deployed system | A maintained pipeline | A finding, a method, a critical analysis |
+| **The question** | "Does it do the job?" | "Will it keep working, and will we know if it stops?" | "Is this true, and how sure are we?" |
+| **Standards of proof** | It works on the spec cases | It works reliably and is maintainable | Controlled comparison, stated assumptions, quantified uncertainty, honest limitations |
+| **Failure mode** | Solving the wrong problem well | Sophistication without rigour; silent fragility | Novelty without evidence |
+
+**Why the order matters for your learning.** The order in this repository is foundations-first
+because of the third column. A research claim that is not backed by controlled evidence and a
+stated uncertainty **is not a result** — it is an anecdote. The foundational stages install the
+standards of proof *before* the habits of shipping are learned. It is much harder to learn
+rigour later than to learn it now.
+
+**But:** a working demo can be a legitimate success in application work. The mistake is applying
+research standards to an application, or application standards to research. Know which one
+you are in.
+
+---
+
+## C3. What a research engineer actually does all week
+
+This is the part nobody tells you, and the gap between this and "learning to code an LSTM" is
+enormous.
+
+```
+A TYPICAL WEEK OF RESEARCH WORK
+
+MON    Read. 2-3 papers. Not the method — the ABSTRACT, the FIGURES, the
+       EXPERIMENTAL SETUP, the LIMITATIONS section. Write one line per paper:
+       claim / baseline / what would make me doubt it.
+
+TUE    Reproduce. Run someone else's published result on their data or
+       your data. Usually it does not work. Find out why. THIS IS THE JOB.
+       The gap you find is more valuable than the result.
+
+WED    Baseline. Implement the simplest thing that could work. Get a number.
+       This number is your reference for everything that follows.
+
+THU    Change one thing. One. Write down the hypothesis first:
+       "If I add feature X, then metric Y should improve, because Z."
+       Run it. Measure. Record.
+
+FRI    Analyse. Where does the model fail? On which examples? Is the
+       improvement real or noise? Write it up honestly, INCLUDING the
+       parts that did not work.
+
+ALWAYS Seed everything. Log everything. Commit every change with a
+       message that says WHAT changed and WHY. Record the commit hash
+       next to every number you report.
+```
+
+### C3.1 The four habits that separate researchers from people who train models
+
+**1. Write the hypothesis before the experiment.** Not after. A hypothesis written afterwards is
+a rationalisation, and you cannot tell the difference — which is exactly why you write it first.
+
+**2. Change one thing at a time.** If you change three things and the metric moves by 2%, you
+have learned nothing about *why*. You have learned that *something* moved.
+
+**3. Record failures.** Most of what a researcher knows is "this did not work, and here is why".
+It is almost never written down, and it is the most valuable part of the job.
+
+**4. Report honestly, including the negative results.** A result with a stated limitation is
+useful. A result with hidden limitations is a trap you have set for whoever reads it — often
+yourself, in six months.
+
+### C3.2 The metric trap, concretely
+
+A colleague says: *"I trained a model, it gets 93% accuracy, so it works."*
+
+Here is what is missing from that sentence:
+
+- **93% of what?** A dataset where 7% are positive? Then "always predict negative" scores 93%.
+- **What was the baseline?** If the trivial model gets 92%, the model has added 1% and 40 lines
+  of code.
+- **On which data?** The test set it has never seen, or the training set it memorised?
+- **What does a mistake cost?** Missing a fraud case and falsely flagging a customer are not
+  equally bad, and a single metric cannot represent both.
+- **How confident are we?** With 200 test cases, 93% vs 91% is not a meaningful difference. You
+  need to know the uncertainty.
+
+None of these questions are pedantic. Each one, left unasked, is how a useless system ships.
+
+---
+
+## C4. The scientific method, applied to ML
 
 One more piece of machinery, because it is what separates Stage 7 from Stage 3.
 
@@ -697,7 +810,79 @@ someone else, and by you in six months.** That is the reproducibility discipline
 
 ---
 
-## 13. Summary of essential ideas
+## C5. The traps ahead — a preview
+
+This section exists so you can *see* the traps. The full register is
+[`hard-parts.md`](../../curriculum/hard-parts.md), and it is worth reading now, in
+full, because several of these will cost you weeks.
+
+**The ones that catch nearly everyone:**
+
+1. **Your test set stops being a test set** the first time you look at it and change something.
+   Invisible, permanent, and it makes all your later numbers optimistic.
+2. **Data leakage** — the score looks impossibly good, and it is, for the wrong reason.
+3. **A metric that does not match the question** — 99% accuracy on a 1% positive class.
+4. **No baseline** — so "91%" has nothing to be compared against.
+5. **Reproducibility as an afterthought** — "it gave 94% last Tuesday" and nobody can reproduce it.
+6. **The model does not learn, and you change the architecture** when the real cause is a
+   learning rate, a badly scaled input, or a one-character bug in the loss function.
+7. **Probability skipped** because "the algebra is fine". It is not a separate subject; it is
+   *the* subject.
+8. **Tutorial hell** — the feeling of progress with none of the capability.
+
+**The ones that are conceptually hardest, in order:**
+
+1. $\mathbb{E}[X]$ vs $\bar{X}$ — a property of a distribution vs a computation on a sample.
+2. Estimator bias and variance — "the average of many samples is the truth" is *close*, and
+   *close* is where the errors live.
+3. Probability vs likelihood — same notation, different meaning, opposite conclusions.
+4. The chain rule — because backpropagation is nothing else.
+5. Matrix shapes and dimensions — silent when wrong.
+
+**Read [`hard-parts.md`](../../curriculum/hard-parts.md) in full.** It is 20 minutes of
+reading that will save you weeks.
+
+---
+
+## Session C — Questions for active recall
+
+1. List the eleven pipeline steps in order, from memory. Which three do people skip most
+   often, and what is the consequence of skipping each?
+2. Why must the hypothesis be written before the experiment, and why must the experiment change
+   one thing at a time?
+3. You read a paper that reports a large accuracy gain over the previous state of the art.
+   Name three questions you would ask before believing it.
+
+---
+
+## Session C — Exercises
+
+**Level 1 — recall and direct application**
+
+1. List the eleven pipeline steps in order, from memory.
+
+**Level 2 — reasoning and application**
+
+2. You join a team whose model scores 96% on the test set. The baseline (predict the majority
+   class) scores 95%. The model has 400 lines of code. Write a short paragraph to the team
+   lead: what would you need to know before celebrating, and what is the most likely
+   explanation for the 1% gain?
+
+**Level 4 — research practice**
+
+3. Write a one-paragraph hypothesis about the text-topic problem, in the form:
+   *"If I ______, then ______ will improve, because ______."* It must be falsifiable and
+   specific enough to be tested. Then name the baseline and the metric you would use to
+   decide whether it worked.
+
+---
+---
+
+# Shared material
+
+Use this at the end of Session C, or whenever you want the whole lesson in one view.
+
+## Summary of essential ideas
 
 1. **There is no agreed definition of intelligence.** Operationally, it is choosing actions that
    achieve given goals under uncertainty, based on experience. Today's ML systems score well on
@@ -720,9 +905,7 @@ someone else, and by you in six months.** That is the reproducibility discipline
    not choose the structure, the loss, or the metric.
 10. **Familiarity is not understanding.** Only production counts.
 
----
-
-## 14. Key terminology
+## Key terminology
 
 - **AI (artificial intelligence)** — the field of building systems that perform tasks requiring
   intelligence; broader than ML. Includes symbolic rules, search, planning, and learning.
@@ -747,87 +930,9 @@ someone else, and by you in six months.** That is the reproducibility discipline
   training, inflating apparent performance.
 - **Generalisation** — performing well on data not seen during training.
 
-Every term above is defined in [`../glossary.md`](../../glossary.md).
+Every term above is defined in [`glossary.md`](../../glossary.md).
 
----
-
-## 15. Questions for active recall
-
-Answer these **without looking back at the note**. These are not multiple choice and there is no
-fastest way through them. If you cannot answer one, say so plainly — that is useful information,
-and I would rather have it than a guess.
-
-1. In one sentence, and without using the word "statistics": what is the difference between a
-   normal program and a learning system?
-2. Name the eight steps in the chain from "there is a relationship in the world" to "here is a
-   model". Which one is a purely human choice? Which two?
-3. Step 4 of that chain cannot be computed. Explain why, and say what step 5 does instead.
-4. Give one concrete example each of AI application development, ML engineering, and AI
-   research. For each, say what the standard of proof is.
-5. Your model gets 99% accuracy on a dataset where 1% of cases are fraud. What is the model
-   most likely doing?
-6. List the eleven steps of the project pipeline. Which three do people skip most often, and
-   what is the consequence of skipping each?
-7. Give one real example of a *search* system, one of a *learning* system, and one of a
-   *goal-directed* system. Which of these do modern large language models actually do?
-8. Why must the hypothesis be written before the experiment, and why must the experiment change
-   one thing at a time?
-9. Using the three documents in §9: a model that always answers "sports" gets 67% accuracy.
-   Explain why that number is close to meaningless, and name the metric you would use instead
-   and what it would tell you that accuracy does not.
-10. You read a paper that reports a large accuracy gain over the previous state of the art.
-    Name three questions you would ask before believing it.
-
----
-
-## 16. Exercises
-
-**Level 1 — recall and direct application**
-
-1. For the three documents in §9: count the total words, the distinct words, and the fraction
-   of the matrix that is non-zero. Why does that fraction matter so much for real text data?
-2. Write down the three roles (application development, ML engineering, research) and one
-   sentence describing the standard of proof for each.
-3. List the eleven pipeline steps in order, from memory.
-
-**Level 2 — reasoning and application**
-
-4. You are given a dataset of customer churn with 5% churners. A colleague reports 95% accuracy.
-   (a) What trivial model achieves 95%? (b) What would a better metric look like, and what
-   would it be called? (c) What business question decides which of the two you should use?
-5. A friend says: *"I trained it on 100,000 examples, so it must be good."* Name three things
-   that number does not tell you.
-6. For the three documents in §9: (a) a rule that classifies a document as "sports" whenever it
-   contains the word "striker" — what accuracy does it get? (b) a rule that classifies every
-   document as "sports" — what accuracy? (c) Which is the *baseline*, and why must your real
-   model beat the baseline rather than beat zero?
-
-**Level 3 — synthesis and critique**
-
-7. You join a team whose model scores 96% on the test set. The baseline (predict the majority
-   class) scores 95%. The model has 400 lines of code. Write a short paragraph to the team
-   lead: what would you need to know before celebrating, and what is the most likely
-   explanation for the 1% gain?
-8. Take the eight-step chain from §5.4. For the text-topic classifier, name what "the family of
-   functions" and "the loss" are, in concrete terms. Then describe what happens if the true topic
-   depends on something not in the word list.
-9. Design a test that would distinguish "the model learned the relationship" from "the model
-   memorised the training set", using only the three documents. What result would each hypothesis
-   produce?
-
-**Level 4 — research practice**
-
-10. Write a one-paragraph hypothesis about the text-topic problem, in the form:
-    *"If I ______, then ______ will improve, because ______."* It must be falsifiable and
-    specific enough to be tested. Then name the baseline and the metric you would use to
-    decide whether it worked.
-11. Choose one paper or blog post about ML from the last month. Write the three lines: the
-    claim, the baseline it beats, and one thing that would make you doubt it. Keep this — you
-    will do this every week from here on.
-
----
-
-## 17. Further reading
+## Further reading
 
 - Deisenroth, Faisal, Ong, *Mathematics for Machine Learning* — Chapter 1 (Introduction and
   Motivation). Free PDF: <https://mml-book.com> (verify at <https://mml-book.github.io/>).
@@ -842,42 +947,47 @@ and I would rather have it than a guess.
   mathematics is worth having. *Caution:* watch it, but **always** follow up by computing by
   hand. Passive viewing builds recognition, not ability. See
   [`hard-parts.md` §E2](../../curriculum/hard-parts.md).
+- scikit-learn, *Working with Text Data* — <https://scikit-learn.org/stable/tutorials/text.html>
+  *Why:* the clearest practical introduction to turning text into features, and it names every
+  trap as you go. Read in Stage 2, just before you build the bag-of-words matrix.
 - Stanford CS229 course materials — <https://cs229.stanford.edu/>.
   *Why:* the reference lecture notes for the machine-learning mathematics. Use in Stage 3 to
   check a derivation, not as a first course.
 
-Full annotated list: [`../references.md`](../../references.md).
+Full annotated list: [`references.md`](../../references.md).
 
----
+## Before moving on
 
-## 18. What you should understand before moving on
+**After Session A:**
+- [ ] Give one real example each of a search system, a learning system, and a goal-directed
+      system, and say which of these modern large language models actually do.
+- [ ] Explain what "learning" adds to a program, in terms of what is human-written and what is
+      estimated.
+- [ ] Explain why "99% accuracy" might be a useless model.
+- [ ] Name three things "I trained it on 100,000 examples" does not tell you.
 
-You are ready for Lesson 01 when you can:
-
+**After Session B:**
 - [ ] Explain the difference between a normal program and a learning system, in your own words,
       without using the words "statistics" or "machine learning".
 - [ ] Name the eight steps of the chain and identify which involve a human choice.
 - [ ] Explain why the quantity you want to minimise cannot be computed, and what is done
       instead.
-- [ ] Give one example each of AI application development, ML engineering, and AI research.
-- [ ] List the eleven pipeline steps and name the three most-skipped.
-- [ ] Explain why "99% accuracy" might be a useless model.
 - [ ] Count the words in the three documents, build the bag-of-words matrix, and explain why
       the accuracy of "always predict sports" is a trap.
-- [ ] State the two differences between "search" and "learning" in today's AI systems, and say
-      which capability modern AI systems lack entirely.
-- [ ] Say what "learning" adds to a program, in terms of what is human-written and what is
-      estimated.
+
+**After Session C:**
+- [ ] List the eleven pipeline steps and name the three most-skipped.
+- [ ] Give one example each of AI application development, ML engineering, and AI research.
+- [ ] Say why the hypothesis is written before the experiment, and why only one thing changes.
+- [ ] Name at least four of the traps in `hard-parts.md` from memory.
 
 **Not yet required** (recognise them, do not worry): the formal definition of a function; the
 chain rule; why gradient descent is called descent; what a matrix is in formal terms; what
-"distribution" means formally. All of these are coming, and all of them will be *much* easier
-once you have this map in your head.
+"distribution" means formally; what cross-entropy is. All of these are coming, and all of them
+will be *much* easier once you have this map in your head.
 
 ---
 
 **Next lesson:** [`lesson-01-the-nature-of-mathematical-reasoning.md`](../mathematical-reasoning/lesson-01-the-nature-of-mathematical-reasoning.md)
 — the nature of mathematical reasoning, and the expected value vs empirical mean distinction
 that Step 4→5 of the chain depends on.
-
-**Also read before then:** [`../curriculum/hard-parts.md`](../../curriculum/hard-parts.md) in full.
