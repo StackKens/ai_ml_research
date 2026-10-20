@@ -99,6 +99,31 @@ the student first sees why they are different quantities.
   statement was wrong because..."* This preserves the intellectual history of the learning.
 - **Commit after each meaningful session**, not in one bulk commit at the end of a week.
 - Use meaningful messages. `updates` and `fixes` are not commit messages.
+- **Run the repository checks before committing any Markdown change:**
+
+  ```bash
+  python tools/check_all.py
+  ```
+
+  It verifies links, table structure, code fences, heading levels, inline-math line breaks and
+  LaTeX environments. It must exit `0`. See [`tools/README.md`](../tools/README.md) for what
+  each check prevents.
+
+  This exists because most rendering defects are **invisible in the raw file** and only appear on
+  the rendered page — a table row with the wrong number of cells stops the whole table
+  rendering, and an inline math span split across a line break shows as raw dollar signs.
+
+## 3a. Line endings
+
+`.gitattributes` sets `* text=auto eol=lf`. Every file in the repository is stored with LF
+endings, in the index and on disk.
+
+**Why it matters:** a file whose line endings change produces a diff in which *every line* looks
+modified. In a repository of notes meant to be read for years, that is noise that hides the one
+line you actually changed.
+
+**The rule:** never let a tool rewrite line endings. If an editor offers to "fix" line endings,
+decline — or check `git ls-files --eol` afterwards.
 
 ## 4. What does not go in this repository
 

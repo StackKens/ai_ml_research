@@ -1,0 +1,18 @@
+* text=auto eol=lf
+
+# The notes are text. Normalise them so that a file's line endings never
+# change, which is what causes whole-file diffs that hide real edits.
+*.md   text eol=lf
+*.py   text eol=lf
+*.txt  text eol=lf
+
+# Datasets, model weights and environments are never committed.
+data/       -text -diff
+checkpoints/ -text -diff
+runs/       -text -diff
+*.ckpt      -text -diff
+*.pt        -text -diff
+*.pth       -text -diff
+*.npz       -text -diff
+*.npy       -text -diff
+*.log       -text -diff

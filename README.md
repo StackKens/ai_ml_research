@@ -102,8 +102,24 @@ ml-research/
 ├── deep-learning/             # created in Stage 4
 ├── pytorch/                   # created in Stage 5
 ├── modern-ai/                 # created in Stage 6
-└── research-engineering/      # created in Stage 7
+├── research-engineering/      # created in Stage 7
+└── tools/                     # repository health checks
+    ├── check_all.py           # run this before committing any .md change
+    ├── check_links.py         # every relative link resolves
+    ├── markdown_audit.py      # tables, fences, headings, encoding, whitespace
+    ├── find_split_math.py     # inline math that would render as raw $
+    └── check_latex.py         # LaTeX environments MathJax actually supports
 ```
+
+**Before committing any Markdown change:**
+
+```bash
+python tools/check_all.py
+```
+
+Most rendering defects are invisible in the raw file and only appear on the rendered page — a
+table row with the wrong number of cells stops the whole table rendering, and an inline math
+span split across a line break shows as raw dollar signs. The checks catch both.
 
 > Directories are created **when they are first needed**, so the tree always reflects real work
 > rather than an empty promise. This is deliberate.

@@ -390,9 +390,9 @@ objective"), and then say precisely what your system does and does not do.
 
 ## C1. Floating point is not real arithmetic — **HIGH**
 
-**The idea.** Computers store numbers in binary with a fixed number of bits. $0.1 + 0.2 \neq
-0.3$ because 0.1 is not exactly representable in binary. Some operations **overflow** to
-infinity, some underflow to zero.
+**The idea.** Computers store numbers in binary with a fixed number of bits.
+$0.1 + 0.2 \neq 0.3$ because 0.1 is not exactly representable in binary. Some operations
+**overflow** to infinity, some underflow to zero.
 
 **Why it matters practically:**
 
