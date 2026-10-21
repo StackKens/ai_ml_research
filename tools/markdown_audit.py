@@ -138,6 +138,16 @@ def audit(path):
                 problems.append(f"line {lineno}: control character {ord(ch)}")
                 break
 
+    # --- replacement characters ---------------------------------------------
+    # U+FFFD is what a decoder leaves behind when it cannot read a byte.
+    # A literal U+FFFD in the file means the damage is already baked in:
+    # it will render as a black diamond with a question mark on the page.
+    for lineno, line in enumerate(lines, 1):
+        if "�" in line:
+            problems.append(
+                f"line {lineno}: contains U+FFFD (a corrupted character, already damaged)"
+            )
+
     # --- code fences -------------------------------------------------------
     fence_char = None
     fence_len = 0

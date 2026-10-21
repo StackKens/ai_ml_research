@@ -97,7 +97,7 @@ One session = one coherent concept, one note, one commit. Not three concepts.
 │ 4. PRODUCE                                                       │
 │    - The polished note. Written for someone in 5 years.          │
 │    - I write it. You do not "review" it — you read it later.     │
-├──────────────────────────────────────────────────────────────────� │
+├──────────────────────────────────────────────────────────────────┤
 │ 5. RECORD                                                        │
 │    - Mastery table updated (with evidence, not vibes)            │
 │    - Session log entry                                           │
