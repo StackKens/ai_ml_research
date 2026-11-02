@@ -14,6 +14,7 @@ assessment is passed; a topic is mastered when it can be used on an unfamiliar p
 | Module | Lesson | Status | Score / evidence |
 |---|---|---|---|
 | 1 | 01 — Understanding the Python development environment | Written, not assessed | — |
+| 1 | 02 — Installing Python and controlling the interpreter | Written, not assessed | — |
 | 2 | — | Not started | — |
 | 3 | — | Not started | — |
 | 4 | — | Not started | — |
@@ -40,6 +41,7 @@ assessment is passed; a topic is mastered when it can be used on an unfamiliar p
 | Date | Lesson | What was done | Evidence | Next |
 |---|---|---|---|---|
 | — | — | Repository rebuilt; Level 1 structure created | — | Lesson 01 |
+| — | 01–02 | Lessons 01 and 02 written; machine inventory captured | `py -0p`, `where python`, pip bindings | Attempt Lesson 01 exercises |
 
 ---
 
@@ -63,8 +65,19 @@ Review is production, not re-reading: a recall question, a new problem, or a use
 
 ---
 
+## Decisions
+
+| Decision | Value | Reason | Date |
+|---|---|---|---|
+| Canonical interpreter for this course | **Pending — Lesson 02, Exercise 3** | Must be chosen explicitly and recorded | — |
+
+---
+
 ## Outstanding work
 
 - Attempt Lesson 01 exercises 1–4.
 - Answer the Lesson 01 assessment without notes.
-- Submit both for review.
+- Attempt Lesson 02 exercises 1–7.
+- Choose and record the canonical interpreter.
+- Answer the Lesson 02 assessment without notes.
+- Submit all of the above for review.

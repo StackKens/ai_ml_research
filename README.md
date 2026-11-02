@@ -40,7 +40,9 @@ Advanced machine learning is deliberately out of scope until Level 1 is mastered
 │   ├── README.md              # module map, session protocol, mastery policy
 │   └── module-01-environment/
 │       ├── lesson-01-understanding-the-python-development-environment.md
-│       └── answer-key-01.md
+│       ├── answer-key-01.md
+│       ├── lesson-02-installing-python-and-controlling-the-interpreter.md
+│       └── answer-key-02.md
 ├── notes/                     # your own notes (one file per lesson)
 ├── exercises/                 # independent exercise attempts
 └── src/                       # reusable code that outlives an exercise
@@ -72,5 +74,8 @@ Advanced machine learning is deliberately out of scope until Level 1 is mastered
 ## Status
 
 - Level 1, Module 1, Lesson 01: **written, not yet demonstrated**.
+- Level 1, Module 1, Lesson 02: **written, not yet demonstrated**.
 - No environment has been created yet. That is deliberate: environments come after you can
   explain interpreters, `pip`, and `PATH`.
+- The canonical interpreter is decided in Lesson 02, Exercise 3 and recorded in `progress.md`.
+  Until then, every command must name its interpreter explicitly (`py -3.14`, not `python`).
