@@ -1,39 +1,35 @@
-# Byte-compiled / optimized files
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
 
 # Virtual environments
 .venv/
 venv/
 env/
-ENV/
-
-# Packaging and builds
-build/
-dist/
-*.egg-info/
-.eggs/
-
-# Testing and coverage
-.pytest_cache/
-.coverage
-.coverage.*
-htmlcov/
-
-# Type checkers and linters
-.mypy_cache/
-.ruff_cache/
 
 # Jupyter
 .ipynb_checkpoints/
+*.ipynb_checkpoints
 
-# Editors and OS
+# Testing / tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE / OS
+.vscode/*
+!.vscode/settings.json
 .idea/
 .DS_Store
 Thumbs.db
 
-# Local data and outputs (project-specific; revisit when needed)
-data/
-outputs/
+# Project outputs
 *.log
+outputs/
+
+# Offline wheel cache (large)
+wheelhouse/
